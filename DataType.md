@@ -1,6 +1,12 @@
 # Sample 
 
+## 数据图
+
 ![DataType Example ](https://github.com/infoplus/canvas-docs/blob/master/datatype-sample.png)
+
+* 绿色边：Master-Detail关系（一对多）  
+* 紫色边：Lookup关系（多对一）  
+
 
 ``` yaml
 data
