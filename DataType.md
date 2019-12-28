@@ -7,6 +7,7 @@
 * 绿色边：Master-Detail关系（一对多）  
 * 紫色边：Lookup关系（多对一）  
 
+## 配置文件 
 
 ``` yaml
 data
