@@ -1,5 +1,7 @@
 # Sample 
 
+![DataType Example ](https://github.com/infoplus/canvas-docs/blob/master/datatype-sample.png)
+
 ``` yaml
 data
 # 主数据类型1：会议室
