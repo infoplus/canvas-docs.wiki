@@ -37,8 +37,8 @@
 
 # Functions/函数  
 
-## 标准函数类库 
-* 支持大部分的 Javascript 标准函数库，比如 Math/Date/JSON。参考：[Global_Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects)  
+## 标准函数库 
+* 支持大部分的 Javascript 标准函数/全局对象，比如 Math/Date/JSON。参考：[Global_Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects)  
 
 ## CTL(字段名: String!)
 * 取控件
