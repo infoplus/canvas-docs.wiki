@@ -22,8 +22,8 @@
 
 
 # 访问方式 
-* 地址： {context-path}/graphql 
-  * 比如 https://example.com/graph-hub/graphql 
+* CanvasAPI的访问地址： {context-path}/graphql/{服务名} 
+  * 比如 http://example.com/graph-hub/graphql/builtin  
 
 
 
