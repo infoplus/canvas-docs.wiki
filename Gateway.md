@@ -27,6 +27,49 @@
 * 参考[ACL文档](ACL)
 
 
+# 数据目录 
+* 网关提供的所有数据服务，由内置服务、常用服务、Provider私有服务三类  
+<table>
+    <thead>
+        <tr>
+            <th>服务类型</th>
+            <th>服务名</th>
+            <th>描述</th>
+            <th>内容</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>内置服务</td>
+            <td><b>builtin</b></td>
+            <td>内置类型</td>
+            <td>服务、三元组、应用、ACL </td>
+        </tr>
+        <tr>
+            <td rowspan=3>常用服务</td>
+            <td><b>graphhub</b></td>
+            <td>关系型数据</td>
+            <td>基于数据库自动生成的Graph数据类型及其增删改查操作</td>
+        </tr>
+        <tr>
+            <td><b>infoplus</b></td>
+            <td>流程数据</td>
+            <td>基于InfoPlus流程Xml自动生成的数据类型的查询</td>
+        </tr>
+        <tr>
+            <td><b>taskapi</b> </td>
+            <td>任务中心</td>
+            <td>待办聚合</td>
+        </tr>
+        <tr>
+            <td>Provider服务</td>
+            <td><b>{client_id}</b></td>
+            <td>应用私有数据</td>
+            <td>应用自身的数据类型、或对已有数据类型操作上的补充，即应用的业务逻辑层</td>
+        </tr>
+    </tbody>
+</table>
+
 
 # 访问方式 
 * CanvasAPI的访问地址： {context-path}/graphql/{服务名} 
