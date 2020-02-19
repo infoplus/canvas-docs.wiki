@@ -1,5 +1,5 @@
 # 概述/Abstract  
-* 本文档旨在介绍**数据安全网关**（本文简称**网关**）的API（CanvasAPI） 
+* 本文档旨在介绍**数据安全网关**（本文简称**网关**、CanvasBus）及其API（CanvasAPI） 
 * 由于**网关**的API可以动态注册，CanvasAPI主要是指网关内置(builtin)或者常用预置(部署时注册)的API 
 * 如无特殊说明，所有API使用[GraphQL标准](https://graphql.org/)，支持内省，即，可通过[GraphiQL](https://github.com/graphql/graphiql)等工具直接浏览真实环境中的API定义 
 
@@ -14,6 +14,13 @@
 
 ## 应用(CanvasApp) 
 * 
+
+## 数据提供程序/Provider  
+* **Provider**是一种每**应用**一个的、自动挂载的**服务**，服务名即该应用client_id 
+* 自动挂载的前提是，该应用的Provider的访问点符合如下格式：
+  * http(s)://{网关所在域名}/{该应用的client_id}/provider 
+* **Provider**机制可以简单认为是该应用的**无状态后台**   
+
 ## 三元组/Triple 
 * 指（用户、部门、岗位）三元组，参考[InfoPlusAPI中关于三元组的介绍](https://github.com/infoplus/docs/wiki/InfoPlusAPI#general)  
 ## ACL(Permission)  
@@ -24,6 +31,11 @@
 # 访问方式 
 * CanvasAPI的访问地址： {context-path}/graphql/{服务名} 
   * 比如 http://example.com/graph-hub/graphql/builtin  
+* Provider访问地址：
+  * 方式1：/{context-path}/graphql/me，用于该应用自身（持有该应用的token时）的接口访问  
+  * 方式2：/{context-path}/graphql/{client_id} ，用于对其他应用Provider的访问  
+
+
 
 
 
