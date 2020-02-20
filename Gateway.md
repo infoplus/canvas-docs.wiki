@@ -16,7 +16,7 @@
 * 基于应用网关的云原生应用架构  
 ### 低代码标准模式：Maker + Provider  
 ### 网关+自定义前端模式: Provider +（网关）+ 自定义前端  
-![CanvasApp Example](https://github.com/infoplus/canvas-docs/blob/master/datatype-sample.png)
+![CanvasApp Example](https://github.com/infoplus/canvas-docs/blob/master/CanvasAppBus.png)
 
 ## 2.3. 数据提供程序/Provider  
 * **Provider**是一种每**应用**一个的、自动挂载的**服务**，服务名即该应用client_id 
