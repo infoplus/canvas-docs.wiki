@@ -1,5 +1,5 @@
 # Abstract 
-* **Filter** is a [GraphQL Query#Arguments](https://graphql.org/learn/queries/#arguments) try to standardize **GraphQL Searching**  
+* **Filter** is a [GraphQL Query#Argument](https://graphql.org/learn/queries/#arguments) try to standardize **GraphQL Searching**  
 * Inspired by [SQL WHERE CLAUSE](https://en.wikipedia.org/wiki/Where_(SQL)) & [OData $filter](https://www.odata.org/getting-started/basic-tutorial/)  
 * Example: 
 ```graphql
