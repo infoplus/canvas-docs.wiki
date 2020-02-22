@@ -26,11 +26,11 @@
 
 ## 2.4. 三元组/Triple 
 * 指（用户、部门、岗位）三元组，参考[InfoPlusAPI中关于三元组的介绍](https://github.com/infoplus/docs/wiki/InfoPlusAPI#general)  
-## ACL(Permission)  
+## 2.5. ACL(Permission)  
 * 参考[ACL文档](ACL)
 
 
-# 服务目录 
+# 3. 服务目录 
 * 网关提供的数据服务，由内置服务、常用服务、Provider私有服务三类  
 <table>
     <thead>
@@ -74,26 +74,26 @@
 </table>
 
 
-# 访问方式 
-* CanvasAPI的访问地址： {context-path}/graphql/{服务名} 
+# 4. 访问方式 
+* 4.1. CanvasAPI的访问地址： {context-path}/graphql/{服务名} 
   * 比如 http://example.com/graph-hub/graphql/builtin  
-* Provider访问地址：
+* 4.2. Provider访问地址：
   * 方式1：/{context-path}/graphql/me，用于该应用自身（持有该应用的token时）的接口访问  
   * 方式2：/{context-path}/graphql/{client_id} ，用于对其他应用Provider的访问  
 
-# GraphQL扩展 
+# 5. GraphQL扩展 
 * 我们在GraphQL标准协议的基础上做了一些特定的扩展，以试图实现更好的自动化和标准化、简化开发。
 
-## 内置标量(Scalar)数据类型
+## 5.1. 内置标量(Scalar)数据类型
 * Account 
 * Dept 
 * Disabled 
 * Timestamp 
 
-## 分页机制
+## 5.2. 分页机制
 * 早起的GraphQL协议并不支持分页设计，目前[标准协议](https://facebook.github.io/relay/graphql/connections.htm)已经通过[Connection的方式]((https://graphql.org/learn/pagination/))支持，我们的实现与之一致。
 
-## 查询机制 
+## 5.3. 查询机制 
 * 通过[Filter机制](Filter)支持。举例： 
 ```graphql
 users(filter: { name: {eq: $name } }) {
@@ -101,5 +101,5 @@ users(filter: { name: {eq: $name } }) {
 }
 ```
 
-## 内省(Introspection)扩展
+## 5.4. 内省(Introspection)扩展
 * 通过增加标签信息来对数据目录进行企业内的数据进行逻辑上的治理   
