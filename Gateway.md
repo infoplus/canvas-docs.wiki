@@ -80,6 +80,8 @@
 * 4.2. Provider访问地址：
   * 方式1：/{context-path}/graphql/me，用于该应用自身（持有该应用的token时）的接口访问  
   * 方式2：/{context-path}/graphql/{client_id} ，用于对其他应用Provider的访问  
+* 4.3. 数据目录服务：
+  * /graphql/ 
 
 # 5. GraphQL扩展 
 * 我们在GraphQL标准协议的基础上做了一些特定的扩展，以试图实现更好的自动化和标准化、简化开发。
