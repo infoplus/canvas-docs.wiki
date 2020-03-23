@@ -1,0 +1,49 @@
+# Canvas RBAC examples 
+
+```yaml
+
+# 按照角色，来定义应用内的授权关系（主谓宾）
+roles:
+# 定义 admins 角色
+- name: admins
+  # 主语，包括三部分用户
+  subjects:
+  # 第一部分用户：部门经理，只能访问本部门的数据（limitDept=true）
+  - post: MANAGERS
+    limitDepts: true
+  # 第二部分用户：人事部门（HR）的全体员工 
+  - post: STAFF
+    dept: HR 
+  # 第三部分用户：直接指定用户账号
+  - user: marstone 
+  # 定义该角色可访问权限对象列表 
+  rules:
+  # 第一组权限对象：用户数据类型（通过Data节定义）的所有操作 
+  - objects: 
+    - type: data
+      name: User
+    verbs: [ "*" ]
+  # 第二组权限对象：可访问所有菜单  
+  - objects: 
+    - type: menu
+      name: "*"
+
+# 定义 users 角色
+- name: users
+  subjects:
+  # 全体员工 
+  - post: STAFF
+  rules:
+  # 仅可查询用户数据
+  - objects: 
+    - type: data
+      name: User
+    verbs: [ "query" ]
+  # 可访问首页（Home）、帮助页（Help） 
+  - objects: 
+    - type: menu
+      name: Home
+    - type: menu 
+      name: Help  
+    
+```
