@@ -19,13 +19,16 @@ data:
   fields:
   - name: id
     type: ID
-    text: 会议室主键 
+    text: 活动室主键 
     modifiers: 
     - NotNull
   - name: name
-    text: 会议室名称   # type不给出默认是string 
+    text: 活动室名称   # type不给出默认是String 
+  - name: type
+    type: GymType
+    text: 活动室类型
   - name: admin
-    text: 会议室管理员 
+    text: 活动室管理员 
     type: User 
   - name: equipment
     type: Equipment
