@@ -34,6 +34,9 @@ data:
     type: Equipment
     modifiers:
     - List
+  attributes:
+    # 可分页类型，说明外层有Connection/Node的包装 
+    paginition: true 
   # 定义环境及数据来源
   environment:
   # 定义生产环境 
