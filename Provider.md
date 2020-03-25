@@ -6,6 +6,7 @@
 |---------|-------|--------|---------|
 | 查询    | 配置数据权限   |  [Filter参数](Filter)       | Filter/Account/Dept  |
 | 分页    | 生成分页界面 | [Pagination机制](Pagination) | Connection/Edge/Node/PageInfo |
+| 搜索    | 支持关键字搜索 | 实现keywords参数  | 无 
 | 默认查询 | 预览数据      | 根据Query命名    |  |
 | 默认更新 | 修改数据    | 根据Mutation命名 |  ID  |
 | 默认删除 | 删除数据    | 暂不支持 |  ID  |
@@ -35,19 +36,28 @@ UserConnection {
 }
 ```
 
-## 3.默认查询
+## 3.搜索 
+* Query中存在keywords参数，类型为String 
+
+## 4.默认查询
 * 类型名首字母大写，比如 User 
 * 需实现以类型名同名或者复数的查询，首字母小写，比如 users 
-* 复数的方式，遵循英语规范，参考[]
+* 复数的方式，遵循英语规范，参考实现[js pluralize](https://github.com/blakeembrey/pluralize)
 
-## 4.默认变更
+## 5.默认变更
+* 实现 userMutation
+* 具备 ID 字段
+* 实现 UserInput 类型（可选）  
 
-## 5.默认删除 
+## 6.默认删除 
+* 暂不支持 
 
-## 6.增量查询
-* 
+## 7.增量查询
+* Filter中必须支持 Timestamp 类型。即，支持按时间戳增量查询 
+* 类型中必须含有 Disabled 类型（boolean）的字段且唯一，用于作为删除标记 
 
-## 7.订阅 
+## 8.订阅 
+* 暂不支持 
 
 # 附录
 
