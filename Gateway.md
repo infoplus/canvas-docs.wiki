@@ -84,24 +84,6 @@
   * /graphql/ 
 
 # 5. GraphQL扩展 
-* 我们在GraphQL标准协议的基础上做了一些特定的扩展，以试图实现更好的自动化和标准化、简化开发。
+* 网关在GraphQL标准协议的基础上做了一些扩展，以实现更好的自动化和标准化、简化开发。
+* 扩展细节参考词条[Provider](Provider) 
 
-## 5.1. 内置标量(Scalar)数据类型
-* Account 
-* Dept 
-* Disabled 
-* Timestamp 
-
-## 5.2. 分页机制
-* 早起的GraphQL协议并不支持分页设计，目前[标准协议](https://facebook.github.io/relay/graphql/connections.htm)已经通过[Connection的方式]((https://graphql.org/learn/pagination/))支持，我们的实现与之一致。
-
-## 5.3. 查询机制 
-* 通过[Filter机制](Filter)支持。举例： 
-```graphql
-users(filter: { name: {eq: $name } }) {
-  name 
-}
-```
-
-## 5.4. 内省(Introspection)扩展
-* 通过增加标签信息来对数据目录进行企业内的数据进行逻辑上的治理   
