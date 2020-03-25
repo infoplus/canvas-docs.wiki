@@ -31,12 +31,4 @@
 * https://graphql.org/learn/schema  
 
 ### Filter 
-* 多个Filter之间是 **"与"** 的关系，即需要都满足才认为此条 ACL 生效    
-* 限定某些字段和某些值的匹配关系，比如： 
-  * name eq "小明"，                     // name 字段等于“小明”
-  * dept in closure("计算机系"，-INF），  // dept 字段在计算机系所在部门树的节点的祖先路径上 
-* 可以使用主语定义过的变量，这包括：
-  * $ACCOUNT：当前用户账号 
-  * $DEPTS：当前用户有权限的部门列表 (待议)
-  * $BIZES: 当前用户有权限的业务列表 (待议) 
-  * $DEPT_BIZES：当前用户有权限的（部门:业务）组合列表 (待议)   
+* 参考[Filter](Filter) 
