@@ -29,17 +29,17 @@ filter: {
 
 ## Operators & Parameters
  
-| 操作符 | 含义 ｜ 参数 |
+| 操作符 | 含义 | 参数 | 
 |-------|------|-----|
 | eq | 等于 | 同Field类型  |
 | neq | 不等于 |  同Field类型  |
 | like | 匹配 | String，包括%部分 |
 | ieq | 大小写不敏感相等 | String |
-| in  | 包括 | List |
-| nin | 不包含 | List |
-| gt  | 大于 | Number |
-| lt  | 小于 | Number |
-| gte  | 大于等于 | Number |
-| lte  | 小于等于 | Number |
+| in  | 包括 | List | 
+| nin | 不包含 | List | 
+| gt  | 大于 | Number | 
+| lt  | 小于 | Number | 
+| gte  | 大于等于 | Number | 
+| lte  | 小于等于 | Number | 
 
 # References 
