@@ -7,6 +7,7 @@ users(filter: { name: {eq: $name } }) {
   name 
 }
 ```
+
 # Structure 
 * 正规式定义 
 
@@ -42,4 +43,15 @@ filter: {
 | gte  | 大于等于 | Number | 
 | lte  | 小于等于 | Number | 
 
-# References 
+# 其他说明
+
+* 多个Filter之间是 **"与"** 的关系     
+* 限定某些字段和某些值的匹配关系，举例： 
+  * name: { eq: "小明" }，                      // name 字段等于“小明”
+* 函数使用，纯概念，尚未实现 
+  * dept: { in: closure("计算机系"，-INF）}      // dept 字段在计算机系所在部门树的节点的祖先路径上 
+* 参数可以使用一些和用户三元组有关的内置变量，这包括：
+  * $ACCOUNT：当前用户账号 
+  * $DEPTS：当前用户有权限的部门列表 (待议)
+  * $BIZES: 当前用户有权限的业务列表 (待议) 
+  * $DEPT_BIZES：当前用户有权限的（部门:业务）组合列表 (待议)   
