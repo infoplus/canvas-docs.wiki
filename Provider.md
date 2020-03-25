@@ -4,12 +4,12 @@
 
 | 功能名称 | 实现收益 |  实现方式 | 扩展类型 |
 |---------|-------|--------|---------|
-| 查询    | 配置数据权限   |  [Filter参数](Filter)       | Filter、Account、Dept  |
-| 分页    | 生成可分页视图 | [Pagination机制](Pagination) | Connection、Edge、Node、PageInfo |
+| 查询    | 配置数据权限   |  [Filter参数](Filter)       | Filter/Account/Dept  |
+| 分页    | 生成分页界面 | [Pagination机制](Pagination) | Connection/Edge/Node/PageInfo |
 | 默认查询 | 预览数据      | 根据Query命名    |  |
 | 默认更新 | 修改数据    | 根据Mutation命名 |  ID  |
 | 默认删除 | 删除数据    | 暂不支持 |  ID  |
-| 增量查询 | 可被增量同步 | 查询支持Disabled、Timestamp类型的参数 | Disabled、Timestamp | 
+| 增量查询 | 可被增量同步 | Disabled、Timestamp字段 | Disabled/Timestamp | 
 | 订阅    | 可被实时同步 | 暂不支持 |  | 
 
 
