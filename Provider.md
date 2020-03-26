@@ -26,11 +26,13 @@ users(filter: { name: {eq: $name } }) {
 ## 2.分页
 * 遵循GraphQL分页规范，参考[Connection Spec](https://facebook.github.io/relay/graphql/connections.htm)和[分页](https://graphql.org/learn/pagination/) 
 * 需要分页的Query增加三个可选的入参数 
+
 | 参数名 | 类型 | 描述 |
 |-------|------|-----|
-| first | int   | 返回的最大条数 
-| offset | int   | 返回的第一条的偏移，0下标
-| after | String | （可不实现）返回值node对应的游标（cursor），适用于下拉刷新 
+| first | int   | 返回的最大条数  |
+| offset | int   | 返回的第一条的偏移，0下标 |
+| after | String | （可不实现）返回值node对应的游标（cursor），适用于下拉刷新 |  
+
 * 要分页的类型需实现 Node 接口
 * 增加被查询类型的Connection类型，比如对于User类型，需增加 UserConnection 类型 
 * Connection类型定义举例：
