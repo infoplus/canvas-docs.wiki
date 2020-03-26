@@ -4,8 +4,8 @@
 
 | 功能名称 | 实现收益 |  实现方式 | 扩展类型 |
 |---------|-------|--------|---------|
-| 查询    | 配置数据权限   |  [Filter参数](Filter)       | Filter/Account/Dept  |
-| 分页    | 生成分页界面 | 修改入参和返回类型 | Connection/Edge/Node/PageInfo |
+| 查询    | 配置数据权限   |  [Filter参数](Filter)       | *Filter/Account/Dept  |
+| 分页    | 生成分页界面 | 修改入参和返回类型 | *Connection/*Edge/Node/PageInfo |
 | 搜索    | 支持关键字搜索 | 实现keywords参数  | 无 
 | 默认查询 | 预览数据      | 根据Query命名    |  |
 | 默认更新 | 修改数据    | 根据Mutation命名 |  ID  |
@@ -15,7 +15,10 @@
 
 
 ## 1.查询 
-* 实现收益：实现“数据权限”的控制，则必须实现[Filter参数](Filter) 
+* 查询参数有两种传入方式，一是使用Query的普通参数（Argument），二是使用filter参数 
+  * 作为“数据权限”控制的ACL网关目前仅支持后者 
+* 网关通过参数名是“filter”来约定，而不是该参数类型
+  * 参数类型上，可以自己解析的 Filter 的标量类型，也可以是形如 UserFilter 这样的强类型定义。
 * 举例：
 ```graphql
 users(filter: { name: {eq: $name } }) {
@@ -69,16 +72,20 @@ UserConnection {
 
 # 附录
 
-## 内置标量(Scalar)数据类型
-* Account 
-* Dept 
-* Disabled 
-* Timestamp 
+## 内置标量(Scalar)数据类型  
+| 类型名 | 实际类型 | 解释 |
+|-------|--------|------|
+| Account | String | 用户名，用于快捷权限配置、界面友好显示   |
+| Dept  | String   | 部门编码，用于快捷权限配置、界面友好显示 |
+| Disabled | Boolean |  表示该数据被假删除 |
+| Timestamp | Int | Unix时间戳 |
+| Filter | Map | 标量弱类型Filter定义 | 
 
 ## 可识别的复杂数据类型（Type）
 * Node接口 
 * PageInfo类型 
-* Filter类型：可使用弱类型Map定义 
+* 类型名 + Filter类型（强类型Filter定义）
 * 类型名 + Connection类型
 * 类型名 + Edge类型 
 * 类型名 + Input类型 
+
