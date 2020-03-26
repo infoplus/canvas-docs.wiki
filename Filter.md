@@ -12,7 +12,7 @@ users(filter: { name: {eq: $name } }) {
 * 正规式定义 
 
     Filter := FilterMap   
-    FilterMap := <Field, OperatorMap> 
+    FilterMap := <Field, OperatorMap>  
     OperatorMap := <Operator, ParameterName>
 
 * 类型描述  
