@@ -10,7 +10,6 @@ roles:
   subjects:
   # 第一部分用户：部门经理，只能访问本部门的数据（limitDept=true）
   - post: MANAGERS
-    limitDepts: true
   # 第二部分用户：人事部门（HR）的全体员工 
   - post: STAFF
     dept: HR 
@@ -22,7 +21,8 @@ roles:
   - objects: 
     - type: data
       name: User
-    verbs: [ "*" ]
+    verbs: 
+    - name: "*" 
   # 第二组权限对象：可访问所有菜单  
   - objects: 
     - type: menu
@@ -38,11 +38,15 @@ roles:
   - objects: 
     - type: data
       name: User
-    verbs: [ "query" ]
+    verbs:
+    - name: listUsers 
+      filters:
+      - name: dept
+        value: "=$DEPTS" 
   # 可访问首页（Home）、帮助页（Help） 
   - objects: 
     - type: menu
-      name: Home
+      name: Home 
     - type: menu 
       name: Help  
     
