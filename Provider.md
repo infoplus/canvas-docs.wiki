@@ -5,7 +5,7 @@
 | 功能名称 | 实现收益 |  实现方式 | 扩展类型 |
 |---------|-------|--------|---------|
 | 查询    | 配置数据权限   |  [Filter参数](Filter)       | Filter/Account/Dept  |
-| 分页    | 生成分页界面 | [Pagination机制](Pagination) | Connection/Edge/Node/PageInfo |
+| 分页    | 生成分页界面 | 修改入参和返回类型 | Connection/Edge/Node/PageInfo |
 | 搜索    | 支持关键字搜索 | 实现keywords参数  | 无 
 | 默认查询 | 预览数据      | 根据Query命名    |  |
 | 默认更新 | 修改数据    | 根据Mutation命名 |  ID  |
@@ -25,6 +25,12 @@ users(filter: { name: {eq: $name } }) {
 
 ## 2.分页
 * 遵循GraphQL分页规范，参考[Connection Spec](https://facebook.github.io/relay/graphql/connections.htm)和[分页](https://graphql.org/learn/pagination/) 
+* 需要分页的Query增加三个可选的入参数 
+| 参数名 | 类型 | 描述 |
+|-------|------|-----|
+| first | int   | 返回的最大条数 
+| offset | int   | 返回的第一条的偏移，0下标
+| after | String | （可不实现）返回值node对应的游标（cursor），适用于下拉刷新 
 * 要分页的类型需实现 Node 接口
 * 增加被查询类型的Connection类型，比如对于User类型，需增加 UserConnection 类型 
 * Connection类型定义举例：
