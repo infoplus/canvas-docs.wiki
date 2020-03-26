@@ -79,7 +79,7 @@ UserConnection {
 | Dept  | String   | 部门编码，用于快捷权限配置、界面友好显示 |
 | Disabled | Boolean |  表示该数据被假删除 |
 | Timestamp | Int | Unix时间戳 |
-| Filter | Map | 标量弱类型Filter定义 | 
+| Filter | Object/Map | 标量弱类型Filter定义 | 
 
 ## 可识别的复杂数据类型（Type）
 * Node接口 
