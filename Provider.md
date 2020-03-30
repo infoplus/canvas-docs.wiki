@@ -12,7 +12,7 @@
 | 默认删除 | 删除数据    | 暂不支持 |  ID  |
 | 增量查询 | 可被增量同步 | Disabled、Timestamp字段 | Disabled/Timestamp | 
 | 订阅    | 可被实时同步 | 暂不支持 |  | 
-| 标准代码 | 可作代码表/下拉框使用 | Code、Text字段 | Code/Text | 
+| 标准代码 | 用作代码表/下拉框 | Code、Text字段 | Code/Text | 
 
 
 
