@@ -12,6 +12,8 @@
 | 默认删除 | 删除数据    | 暂不支持 |  ID  |
 | 增量查询 | 可被增量同步 | Disabled、Timestamp字段 | Disabled/Timestamp | 
 | 订阅    | 可被实时同步 | 暂不支持 |  | 
+| 标准代码 | 可作代码表/下拉框使用 | Code、Text字段 | Code/Text | 
+
 
 
 ## 1.查询 
@@ -80,6 +82,8 @@ UserConnection {
 | Disabled | Boolean |  表示该数据被假删除 |
 | Timestamp | Int | Unix时间戳 |
 | Filter | Object/Map | 标量弱类型Filter定义 | 
+| Code | String | 作为代码表的“值字段” | 
+| Text | String | 作为代码表的“显示字段” | 
 
 ## 可识别的复杂数据类型（Type）
 * Node接口 
