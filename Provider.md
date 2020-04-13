@@ -5,7 +5,7 @@
 | 功能名称 | 实现收益 |  实现方式 | 扩展类型/指令 |
 |---------|-------|--------|---------|
 | 查询    | 配置数据权限   |  [Filter参数](Filter)       | *Filter/Account/Dept  |
-| 分页    | 生成分页界面 | 修改入参和返回类型 | *Connection/*Edge/Node/PageInfo |
+| 分页    | 生成分页界面 | 修改入参和返回类型 | *Connection/*Edge/Node等|
 | 搜索    | 支持关键字搜索 | 实现keywords参数  | 无 
 | 默认查询 | 预览数据      | 根据Query命名    |  |
 | 默认更新 | 修改数据    | 根据Mutation命名 |  ID  |
