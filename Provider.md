@@ -2,7 +2,7 @@
 * Provider必须实现[GraphQL规范](https://graphql.org/)
 * 为了更好的利用[网关](Gateway)的功能，需实现分页、查询、默认操作等要求，简述如下： 
 
-| 功能名称 | 实现收益 |  实现方式 | 扩展类型 |
+| 功能名称 | 实现收益 |  实现方式 | 扩展类型/指令 |
 |---------|-------|--------|---------|
 | 查询    | 配置数据权限   |  [Filter参数](Filter)       | *Filter/Account/Dept  |
 | 分页    | 生成分页界面 | 修改入参和返回类型 | *Connection/*Edge/Node/PageInfo |
@@ -12,7 +12,7 @@
 | 默认删除 | 删除数据    | 暂不支持 |  ID  |
 | 增量查询 | 可被增量同步 | Disabled、Timestamp字段 | Disabled/Timestamp | 
 | 订阅    | 可被实时同步 | 暂不支持 |  | 
-| 标准代码 | 用作代码表/下拉框 | Code、Text字段 | Code/Text | 
+| 标准代码 | 用作代码表/下拉框 | 为字段定义[指令](https://graphql.org/learn/queries/#directives) | @code/@text | 
 
 
 
@@ -82,8 +82,6 @@ UserConnection {
 | Disabled | Boolean |  表示该数据被假删除 |
 | Timestamp | Int | Unix时间戳 |
 | Filter | Object/Map | 标量弱类型Filter定义 | 
-| Code | String | 作为代码表的“值字段” | 
-| Text | String | 作为代码表的“显示字段” | 
 
 ## 可识别的复杂数据类型（Type）
 * Node接口 
@@ -92,4 +90,13 @@ UserConnection {
 * 类型名 + Connection类型
 * 类型名 + Edge类型 
 * 类型名 + Input类型 
+
+## 内置[指令(Directive)](https://graphql.org/learn/queries/#directives)   
+| Directive名 | 作用域 | 解释 |
+|-------|--------|------|
+| @code | FIELD_DEFINITION | 代码表值，要求String类型 |
+| @text | FIELD_DEFINITION | 可显示内容，要求String类型 |
+| @codeParent| FIELD_DEFINITION | 代码表项父值，要求String类型 |
+| @codeIndex | FIELD_DEFINITION | 代码表项排序，要求Integer类型 |
+
 
