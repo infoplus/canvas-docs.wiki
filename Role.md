@@ -9,34 +9,39 @@ roles:
   # 主语，包括三部分用户
   subjects:
   # 第一部分用户：部门经理，只能访问本部门的数据（limitDept=true）
-  - post: MANAGERS
+  - post: 
+      code: MANAGERS
   # 第二部分用户：人事部门（HR）的全体员工 
-  - post: STAFF
-    dept: HR 
+  - post: 
+      code: STAFF
+    dept: 
+      code: HR 
   # 第三部分用户：直接指定用户账号
-  - user: marstone 
+  - user: 
+      account: marstone 
   # 定义该角色可访问权限对象列表 
   rules:
   # 第一组权限对象：用户数据类型（通过Data节定义）的所有操作 
   - objects: 
-    - type: data
+    - kind: data
       name: User
     verbs: 
     - name: "*" 
   # 第二组权限对象：可访问所有菜单  
   - objects: 
-    - type: menu
+    - kind: menu
       name: "*"
 
 # 定义 users 角色
 - name: users
   subjects:
   # 全体员工 
-  - post: STAFF
+  - post: 
+      code: STAFF
   rules:
   # 仅可查询用户数据
   - objects: 
-    - type: data
+    - kind: data
       name: User
     verbs:
     - name: listUsers 
@@ -45,9 +50,9 @@ roles:
         value: "=$DEPTS" 
   # 可访问首页（Home）、帮助页（Help） 
   - objects: 
-    - type: menu
+    - kind: menu
       name: Home 
-    - type: menu 
+    - kind: menu 
       name: Help  
     
 ```
