@@ -4,6 +4,25 @@
 
 # 按照角色，来定义应用内的授权关系（主谓宾）
 roles:
+
+# 定义 everyone 角色
+- name: everyone
+  # 主语
+  subjects:
+  - user: 
+      account: * 
+  # 定义该角色可访问权限对象列表 
+  rules:
+  # 权限对象及其动词和限定：所有用户可以自己的“用户类型（Data节定义）”的数据
+  - objects: 
+    - kind: data
+      name: User
+    verbs: 
+    - name: users
+      filters:
+      - name: account
+        value: "=$ACCOUNT" 
+
 # 定义 admins 角色
 - name: admins
   # 主语，包括三部分用户
