@@ -11,9 +11,11 @@ users(filter: { name: {eq: $name } }) {
 # Structure 
 * 正规式定义 
 
+```ruby
     Filter := FilterMap
     FilterMap := <Field, OperatorMap> | <_ORs, [Filter]>
     OperatorMap := <Operator, ParameterName>
+```
 
 * 类型描述  
 
