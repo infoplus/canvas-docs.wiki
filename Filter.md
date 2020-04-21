@@ -11,19 +11,24 @@ users(filter: { name: {eq: $name } }) {
 # Structure 
 * 正规式定义 
 
-    Filter := FilterMap   
-    FilterMap := <Field, OperatorMap>  
+    Filter := FilterMap
+    FilterMap := <Field, OperatorMap> | <_ORs, [Filter]>
     OperatorMap := <Operator, ParameterName>
 
 * 类型描述  
 
 ```typescript 
-filter: {
-  {field}: {
-     {operator} : $parameter 
-  }
+Filter: {
+  {Field}: {
+     {Operator} : $Parameter 
+  },
+  _ORs: [Filter]
 }
 ```
+
+* **Field** 之间、**Field** 与 **_ORs** 之间，是 **AND** 关系 
+* **_ORs** 里各个 **Filter** 之间，是 **OR** 关系 
+* **_ORs** 大小写敏感。
 
 ## Fields：字段 
 * 和类型中字段名相同 
