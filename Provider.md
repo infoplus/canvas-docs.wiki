@@ -100,7 +100,7 @@ UserConnection {
 |-------|--------|------|------|
 | @code | FIELD_DEFINITION | String | 代码表值 |
 | @text | FIELD_DEFINITION | String |  可显示内容 |
-| @name | FIELD_DEFINITION | String |  可显示内容 |
+| @name | FIELD_DEFINITION | String |  可显示内容，但text更为优先 |
 | @parent| FIELD_DEFINITION | String |  代码表项父值 |
 | @index | FIELD_DEFINITION | Int |  代码表项排序 |
 | @description | FIELD_DEFINITION | String |  代码表项描述 |
