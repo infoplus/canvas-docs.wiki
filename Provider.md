@@ -91,12 +91,35 @@ UserConnection {
 * 类型名 + Edge类型 
 * 类型名 + Input类型 
 
-## 内置[指令(Directive)](https://graphql.org/learn/queries/#directives)   
-| Directive名 | 作用域 | 解释 |
-|-------|--------|------|
-| @code | FIELD_DEFINITION | 代码表值，要求String类型 |
-| @text | FIELD_DEFINITION | 可显示内容，要求String类型 |
-| @codeParent| FIELD_DEFINITION | 代码表项父值，要求String类型 |
-| @codeIndex | FIELD_DEFINITION | 代码表项排序，要求Integer类型 |
+## 注解(Annotation）
+* 注意：注解不是[指令(Directive)](https://graphql.org/learn/queries/#directives)，是canvas的第三方扩展  
+* 注解借用协议中字段、类型等的描述信息（description）的配置。
+  * 格式要求为：需独占一行、@开头、第一个空格分隔其name和value 
+ 
+| 注解名 | 作用域 | 该字段类型 | 解释 |
+|-------|--------|------|------|
+| @code | FIELD_DEFINITION | String | 代码表值 |
+| @text | FIELD_DEFINITION | String |  可显示内容 |
+| @name | FIELD_DEFINITION | String |  可显示内容 |
+| @parent| FIELD_DEFINITION | String |  代码表项父值 |
+| @index | FIELD_DEFINITION | Int |  代码表项排序 |
+| @description | FIELD_DEFINITION | String |  代码表项描述 |
 
-
+* 参考范例 
+```graphql 
+"""
+用户
+@tags 内置, 人事
+"""
+type User {
+    id : String!
+    """
+    用户账号
+    @code
+    @account
+    """
+    code: String
+    "@text"
+    name: String
+}
+``` 
