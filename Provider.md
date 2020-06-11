@@ -50,7 +50,7 @@ UserConnection {
 ```
 
 ## 3.搜索 
-* Query中存在keywords参数，类型为String 
+* Query中存在keyword或keywords（空格分隔的多个关键字）参数，类型为String 
 
 ## 4.默认查询
 * 类型名首字母大写，比如 User 
