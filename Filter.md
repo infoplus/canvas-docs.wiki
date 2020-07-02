@@ -62,4 +62,4 @@ Filter: {
   * $DEPTS：当前用户有权限的部门列表 (待议)
   * $BIZES: 当前用户有权限的业务列表 (待议) 
   * $DEPT_BIZES：当前用户有权限的（部门:业务）组合列表 (待议)   
-  * $CLIENT_ID: 当前应用ID 
+  * $CLIENT_ID: 当前应用 client_id 
