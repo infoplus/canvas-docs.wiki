@@ -8,7 +8,15 @@
 * `#`开头的标签，表示改标签由系统解释，界面上应对用户隐藏
 * 含有`:`的标签，视为Label（参考下界解释）
 
-## Labels：带命名空间的标签组 
+# Labels：带命名空间的标签组 
 * `Labels` 是一种特殊的标签，`Labels` 按逗号分割、Trim后，称为`Label`
 * `Label` 是符合 `key:value` 格式的标签，key 部分也称为`命名空间`
 * `key` 在 `Labels` 内不可重复 
+
+# Label命名空间约定 
+| Namespace  | Type | Explained    |
+|--------|-------|--------|
+| #Index       | Integer | 被标签的对象的排序号 |
+| #DeptAccess  | String  | 主管部门代码   |
+| #CategoryName | String  | 所属分类名称（一级分类默认为第一个标签） | 
+
