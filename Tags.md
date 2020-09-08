@@ -18,5 +18,5 @@
 |--------|-------|--------|
 | #Index       | Integer | 被标签的对象的排序号 |
 | #DeptAccess  | String  | 主管部门代码   |
-| #CategoryName | String  | 所属分类名称（一级分类默认为第一个标签） | 
+| #CategoryName | String  | 所属分类。如果流程的一级分类默认为第一个标签，此key含义为二级分类 | 
 
