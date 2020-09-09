@@ -78,4 +78,4 @@ roles:
     
 ```
 
-* 菜单的主管部门：通过标签表示，参考 [Tags 的 #DeptAccess:XXX 属性](Tags)
+* 菜单的主管部门：通过标签表示，参考 [Tags 的 #DeptAccess 命名空间](Tags)
