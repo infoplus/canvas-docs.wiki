@@ -71,9 +71,11 @@ roles:
   - objects: 
     - kind: menu
       name: Home 
-      # 是否限定部门，默认false。为true的话，需匹配用户岗位中的部门和菜单的主管部门（[tags: #DeptAccess:XXX 属性](Tags)）
+      # 是否限定部门，默认false。为true的话，需匹配用户岗位中的部门和菜单的`主管部门*` 
       limitDept: true
     - kind: menu 
       name: Help  
     
 ```
+
+* 菜单的主管部门：通过标签表示，参考 [Tags 的 #DeptAccess:XXX 属性](Tags)
