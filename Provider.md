@@ -55,24 +55,24 @@ UserConnection {
 ## 4.排序 
 * Query中存在order参数，类型为string，格式："字段1 [desc|asc][, 字段2 ...]"
 
-## 4.默认查询
+## 5.默认查询
 * 类型名首字母大写，比如 User 
 * 需实现以类型名同名或者复数的查询，首字母小写，比如 users 
 * 复数的方式，遵循英语规范，参考实现[js pluralize](https://github.com/blakeembrey/pluralize)
 
-## 5.默认变更
+## 6.默认变更
 * 实现 userMutation
 * 具备 ID 字段
 * 实现 UserInput 类型（可选）  
 
-## 6.默认删除 
+## 7.默认删除 
 * 暂不支持 
 
-## 7.增量查询
+## 8.增量查询
 * Filter中必须支持 Timestamp 类型。即，支持按时间戳增量查询 
 * 类型中必须含有 Disabled 类型（boolean）的字段且唯一，用于作为删除标记 
 
-## 8.订阅 
+## 9.订阅 
 * 暂不支持 
 
 # 附录
