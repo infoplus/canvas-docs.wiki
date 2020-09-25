@@ -6,14 +6,14 @@
 |---------|-------|--------|---------|
 | 查询    | 配置数据权限   |  [Filter参数](Filter)       | *Filter/Account/Dept  |
 | 分页    | 生成分页界面 | 修改入参和返回类型 | *Connection/*Edge/Node等|
-| 搜索    | 支持关键字搜索 | 实现keywords参数  | 无 
+| 搜索    | 支持关键字搜索 | 实现keywords参数  | 无 |
+| 排序    | 按字段排序    | 实现order参数  | 无 |
 | 默认查询 | 预览数据      | 根据Query命名    |  |
 | 默认更新 | 修改数据    | 根据Mutation命名 |  ID  |
 | 默认删除 | 删除数据    | 暂不支持 |  ID  |
 | 增量查询 | 可被增量同步 | Disabled、Timestamp字段 | Disabled/Timestamp | 
 | 订阅    | 可被实时同步 | 暂不支持 |  | 
 | 标准代码 | 用作代码表/下拉框 | 为字段定义[指令](https://graphql.org/learn/queries/#directives) | @code/@text | 
-
 
 
 ## 1.查询 
@@ -51,6 +51,9 @@ UserConnection {
 
 ## 3.搜索 
 * Query中存在keyword或keywords（空格分隔的多个关键字）参数，类型为String 
+
+## 4.排序 
+* Query中存在order参数，类型为string，格式："字段1 [desc|asc][, 字段2 ...]"
 
 ## 4.默认查询
 * 类型名首字母大写，比如 User 
