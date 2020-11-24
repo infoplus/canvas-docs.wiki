@@ -22,7 +22,6 @@ roles:
       filters:
       - name: account
         value: "=$ACCOUNT" 
-
 # 定义 admins 角色
 - name: admins
   # 主语，包括三部分用户
@@ -46,6 +45,8 @@ roles:
       name: User
     verbs: 
     - name: "*" 
+    # 允许分级授权。r:默认，当前主体拥；w:可授予他人但不能再分级；x:可将x授予其他人
+    grant: rwx
   # 第二组权限对象：可访问所有菜单  
   - objects: 
     - kind: menu
