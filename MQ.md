@@ -16,4 +16,16 @@
 
 | Topic | Explained |
 |-------|-----------|
-| user_created |   用户创建        ｜
+| user:created |   用户创建       |
+
+| user:created |   用户创建       |
+
+| user:created |   用户创建       |
+
+| user:created |   用户创建       |
+
+| user:created |   用户创建       |
+
+| user:created |   用户创建       |
+
+| user:created |   用户创建       |
