@@ -3,7 +3,7 @@
 
 # Topics
 
-| No. | Topic | val.action | key |Explained |
+| No. | Topic | key | action |Explained |
 |----|-------|------------|-------|-------|    
 | :white_check_mark: <td rowspan=3> user <td rowspan=3> {openid}  |  create   | 用户创建  |
 | :white_check_mark: |  update/delete   | 用户更新/删除  |
