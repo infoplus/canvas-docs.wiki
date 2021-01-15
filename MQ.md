@@ -14,18 +14,12 @@
 
 # Topics
 
-| Topic | Explained |
-|-------|-----------|
-| user:created |   用户创建       |
+| No. | Topic | val.action | key |Explained |
+|----|-------|------------|-------|-------|    
+| :white_check_mark: <td rowspan=4> user <td rowspan=4> {openid}  |  create   | 用户创建  |
+| :white_check_mark: |  update   | 用户更新  |
+| :white_check_mark: |  delete   | 用户删除  |
+| :white_check_mark: |  logout   | 用户登出，用于OIDC统一登出  |
+| :white_check_mark: <td rowspan=2> tenant |  create   | 租户创建 |
+| :white_check_mark: |  update   | 租户更新 |
 
-| user:created |   用户创建       |
-
-| user:created |   用户创建       |
-
-| user:created |   用户创建       |
-
-| user:created |   用户创建       |
-
-| user:created |   用户创建       |
-
-| user:created |   用户创建       |
