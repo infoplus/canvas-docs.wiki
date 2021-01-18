@@ -14,7 +14,7 @@
 | :white_check_mark: | update/delete | 部门更新/删除  |
 | :white_check_mark: <td rowspan=2> tenant <td rowspan=2> {domain} |  create   | 租户创建 |
 | :white_check_mark: | update/delete | 租户更新/删除 |
-| :white_check_mark: <td rowspan=1> bus <td rowspan=1> {???} |  invoke   | 网关接口被调用 |
+| :white_check_mark: <td rowspan=1> bus <td rowspan=1> {service} |  invoke   | 网关接口被调用 |
 
 
 
