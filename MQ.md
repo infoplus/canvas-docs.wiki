@@ -8,7 +8,7 @@
 ```javascript
 {
     "specversion" : "1.0",
-    "type" : "builtin.user.created",    // 和Topic一致，一般是 命名空间.数据类型.事件 的命名规范
+    "type" : "user.created",    // 和Topic一致，一般是 命名空间.数据类型.事件 的命名规范
     "source" : "XsFvzALh6KiMJ8tLa7G3",  // URI Reference格式，目前默认使用应用的client-id
     "subject" : "202103704",            // 对应与type中类型的id，如学工号
     "id" : "A234-1234-1234",            // 消息id，source+id 需唯一
