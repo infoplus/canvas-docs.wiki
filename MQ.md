@@ -25,7 +25,7 @@
 * 注：平台内置Topic，命名空间被省略 
 
 | Topic/Type | subject | Explained |
-|----|-------|------------|-------| 
+|----|-------|------------| 
 | tenant.created | {domain} | 租户创建 |
 | tenant.updated | {domain} | 租户更新 |
 | tenant.deleted | {domain} | 租户删除 | 
