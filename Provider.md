@@ -12,7 +12,7 @@
 | 默认更新 | 修改数据    | 根据Mutation命名 |  ID  |
 | 默认删除 | 删除数据    | 暂不支持 |  ID  |
 | 增量查询 | 可被增量同步 | Disabled、Timestamp字段 | Disabled/Timestamp | 
-| 订阅    | 可被实时同步 | 暂不支持 |  | 
+| 订阅    | 可被实时同步 | 通过[MQ](MQ)实现 |  | 
 | 标准代码 | 用作代码表/下拉框 | 为字段[注解](#注解Annotation) | @code/@text | 
 
 
@@ -50,14 +50,14 @@ UserConnection {
 ```
 
 ## 3.搜索 
-* Query中存在keyword或keywords（空格分隔的多个关键字）参数，类型为String 
+* Query中存在`keyword`或`keywords`（空格分隔的多个关键字）参数，类型为String 
 
 ## 4.排序 
-* Query中存在order参数，类型为string，格式："字段1 [desc|asc][, 字段2 ...]"
+* Query中存在`order`参数，类型为string，格式："字段1 [desc|asc][, 字段2 ...]"
 
 ## 5.默认查询
-* 类型名首字母大写，比如 User 
-* 需实现以类型名同名或者复数的查询，首字母小写，比如 users 
+* 类型名首字母大写，比如 `User`
+* 需实现以类型名同名或者复数的查询，首字母小写，比如 `users` 
 * 复数的方式，遵循英语规范，参考实现[js pluralize](https://github.com/blakeembrey/pluralize)
 
 ## 6.默认变更
@@ -69,11 +69,12 @@ UserConnection {
 * 暂不支持 
 
 ## 8.增量查询
-* Filter中必须支持 Timestamp 类型。即，支持按时间戳增量查询 
-* 类型中必须含有 Disabled 类型（boolean）的字段且唯一，用于作为删除标记 
+* Filter中必须支持 `Timestamp` 类型。即，支持按时间戳增量查询 
+* 类型中必须含有 Disabled 类型（`boolean`）的字段且唯一，用于作为删除标记 
 
 ## 9.订阅 
-* 暂不支持 
+* 参考[MQ](MQ)中topic：`datasource.cdc`
+* 更详细的解释尚待补充
 
 # 附录
 
@@ -100,7 +101,7 @@ UserConnection {
   * 格式要求为：需独占一行、@开头、第一个空格分隔其name和value（参数值）
   * 参数值格式视具体参数而定
  
-| 注解名 | 作用域 | 字段类型 | 参数值 | 解释 |
+| 注解名 | 作用域 | 字段类型 | 参数值格式 | 解释 |
 |-------|--------|------|------|------|
 | @code | 字段定义 | String | - |代码表值 |
 | @text | 字段定义 | String | - |  可显示内容 |
@@ -109,13 +110,13 @@ UserConnection {
 | @index | 字段定义 | Int | - |  代码表项排序 |
 | @description | 字段定义 | String | - |  代码表项描述 |
 | @tags | 类型定义 | - | [Tags](Tags) | 标签分类 |
-| @category | 类型定义 | - | Enum("code") |  是否属于代码表类型 |
-| @log | 查询定义、变更定义 | - | [Expression](Expression)[{空格}enmu(V,I,W,E)] | 记录日志的格式化串 |
+| @category | 类型定义 | - | Enum(`code`) |  是否属于代码表类型 |
+| @log | 查询定义、变更定义 | - | [Expression](Expression)[{空格}enmu(`V` `I` `W` `E`)] | 记录日志的格式化串 |
 
 * @log参数格式解释：
   * Expression需为字符串表达式，如不以"="开头，视为普通字符串，具体参考[Expression文档](Expression)
   * (暂不支持，2021/04/13)[Expression](Expression)"="开头时，可通过$语法引用变量    
-  * 表达式后面可选跟 "{空格}{日志级别}"：V(明细)、I(信息)、W(警告)、E(错误)  
+  * 表达式后面可选跟 "{空格}{日志级别}"：`V`(明细)、`I`(信息)、`W`(警告)、`E`(错误)  
 
 * 参考范例 
 ```graphql 
