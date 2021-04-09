@@ -136,4 +136,11 @@ type User {
     "@text"
     name: String
 }
+
+type Mutation {
+    """
+    @log ="删除用户成功:$name" W
+    """
+    deleteUser(id: String!): User
+}
 ``` 
