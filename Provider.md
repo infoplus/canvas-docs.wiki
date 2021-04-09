@@ -102,12 +102,12 @@ UserConnection {
  
 | 注解名 | 作用域 | 字段类型 | 参数值 | 解释 |
 |-------|--------|------|------|------|
-| @code | 字段定义 | String | 代码表值 |
-| @text | 字段定义 | String |  可显示内容 |
-| @name | 字段定义 | String |  可显示内容，但text更为优先 |
-| @parent| 字段定义 | String |  代码表项父值 |
-| @index | 字段定义 | Int |  代码表项排序 |
-| @description | 字段定义 | String |  代码表项描述 |
+| @code | 字段定义 | String | - |代码表值 |
+| @text | 字段定义 | String | - |  可显示内容 |
+| @name | 字段定义 | String | - |  可显示内容，但text更为优先 |
+| @parent| 字段定义 | String | - |  代码表项父值 |
+| @index | 字段定义 | Int | - |  代码表项排序 |
+| @description | 字段定义 | String | - |  代码表项描述 |
 | @tags | 类型定义 | - | [Tags](Tags) | 标签分类 |
 | @category | 类型定义 | - | Enum("code") |  是否属于代码表类型 |
 | @log | 查询定义、变更定义 | - | [Expression](Expression)[{空格}enmu(V,I,W,E)] | 记录日志的格式化串 |
