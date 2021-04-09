@@ -1,6 +1,6 @@
 # 概述 
 * Provider必须实现[GraphQL规范](https://graphql.org/)
-* 为了更好的利用[网关](Gateway)的功能，需实现分页、查询、默认操作等要求，简述如下： 
+* 为了更好的利用[数据网关](Gateway)的功能，需实现分页、查询、默认操作等，扩展规范如下： 
 
 | 功能名称 | 实现收益 |  实现方式 | 扩展类型/指令 |
 |---------|-------|--------|---------|
@@ -13,7 +13,7 @@
 | 默认删除 | 删除数据    | 暂不支持 |  ID  |
 | 增量查询 | 可被增量同步 | Disabled、Timestamp字段 | Disabled/Timestamp | 
 | 订阅    | 可被实时同步 | 暂不支持 |  | 
-| 标准代码 | 用作代码表/下拉框 | 为字段定义[指令](https://graphql.org/learn/queries/#directives) | @code/@text | 
+| 标准代码 | 用作代码表/下拉框 | 为字段[注解](#注解Annotation) | @code/@text | 
 
 
 ## 1.查询 
