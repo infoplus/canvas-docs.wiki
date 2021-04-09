@@ -97,19 +97,20 @@ UserConnection {
 ## 注解(Annotation）
 * 注意：注解不是[指令(Directive)](https://graphql.org/learn/queries/#directives)，是canvas的第三方扩展  
 * 注解借用协议中字段、类型等的描述信息（description）的配置。
-  * 格式要求为：需独占一行、@开头、第一个空格分隔其name和value 
+  * 格式要求为：需独占一行、@开头、第一个空格分隔其name和value（参数值）
+  * 参数值格式视具体参数而定
  
-| 注解名 | 作用域 | 该字段类型 | 解释 |
-|-------|--------|------|------|
+| 注解名 | 作用域 | 字段类型 | 参数值 | 解释 |
+|-------|--------|------|------|------|
 | @code | 字段定义 | String | 代码表值 |
 | @text | 字段定义 | String |  可显示内容 |
 | @name | 字段定义 | String |  可显示内容，但text更为优先 |
 | @parent| 字段定义 | String |  代码表项父值 |
 | @index | 字段定义 | Int |  代码表项排序 |
 | @description | 字段定义 | String |  代码表项描述 |
-| @tags | 类型定义 | String |  标签分类 |
-| @category | 类型定义 | Enum("code") |  是否属于代码表类型 |
-| @log | 查询定义、变更定义 | [Expression](Expression) | 记录日志的格式化串 |
+| @tags | 类型定义 | - | [Tags](Tags) | 标签分类 |
+| @category | 类型定义 | - | Enum("code") |  是否属于代码表类型 |
+| @log | 查询定义、变更定义 | - | [Expression](Expression)[{空格}Char] | 记录日志的格式化串 |
 
 * 参考范例 
 ```graphql 
