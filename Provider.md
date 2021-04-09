@@ -110,7 +110,12 @@ UserConnection {
 | @description | 字段定义 | String |  代码表项描述 |
 | @tags | 类型定义 | - | [Tags](Tags) | 标签分类 |
 | @category | 类型定义 | - | Enum("code") |  是否属于代码表类型 |
-| @log | 查询定义、变更定义 | - | [Expression](Expression)[{空格}Char] | 记录日志的格式化串 |
+| @log | 查询定义、变更定义 | - | [Expression](Expression)[{空格}enmu(V,I,W,E)] | 记录日志的格式化串 |
+
+* @log参数格式解释：
+  * Expression需为字符串表达式，如不以"="开头，视为普通字符串，具体参考[Expression文档](Expression)
+  * (暂不支持，2021/04/13)[Expression](Expression)"="开头时，可通过$语法引用变量    
+  * 表达式后面可选跟 "{空格}{日志级别}"：V(明细)、I(信息)、W(警告)、E(错误)  
 
 * 参考范例 
 ```graphql 
