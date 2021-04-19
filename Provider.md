@@ -14,7 +14,7 @@
 | 增量查询 | 可被增量同步 | Disabled、Timestamp字段 | Disabled/Timestamp | 
 | 订阅    | 可被实时同步 | 通过[MQ](MQ)实现 |  | 
 | 标准代码 | 用作代码表/下拉框 | 为字段[注解](#注解Annotation) | @code/@text | 
-| 报错 | 更友好的错误显示 | 使用错误扩展 | errors.extension | 
+| 报错 | 更友好的错误显示 | 使用错误扩展 | errors[].extensions | 
 
 
 ## 1.查询 
