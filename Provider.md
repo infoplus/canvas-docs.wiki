@@ -156,7 +156,15 @@ type Mutation {
       "message":"常规错误信息",
       "extensions":{
         "code":"错误代码",
-        "prompt":"友好地错误信息"
+        "prompt":"友好地错误信息",
+        "detail":"详尽的技术信息",
+        "exception":{
+          "stacktrace":[
+            "GraphQLError: Cannot query field \"__typenam\" on type \"Query\".",
+            "    at Object.Field (/my_project/node_modules/graphql/validation/rules/FieldsOnCorrectTypeRule.js:48:31)",
+            "    ...additional lines...",
+          ]
+        }
       }
     }
   ]
