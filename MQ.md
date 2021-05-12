@@ -32,6 +32,7 @@
 | app.created | {client-id} | 应用创建 | 
 | service.invoked | {服务代码} | 网关接口被调用 | 
 | user.created/updated/deleted | {openid} | 用户创建/更新/删除 |
+| user.position.created/updated/deleted | {openid} | 用户身份(三元组)创建/更新/删除 |
 | user.logout | {id-token} | 用户登出，用于OIDC后端统一登出|
 | dept.created/updated/deleted | {部门代码} | 部门创建/更新/删除 |
 | post.created/updated/deleted | {岗位代码} | 岗位创建/更新/删除 |
