@@ -30,7 +30,7 @@ users(filter: { name: {eq: $name } }) {
 ```
 
 ## 2.分页
-* 遵循GraphQL分页规范，参考[Connection Spec](https://facebook.github.io/relay/graphql/connections.htm)和[分页](https://graphql.org/learn/pagination/) 
+* 遵循GraphQL分页规范，参考[Connection Spec](https://facebook.github.io/relay/graphql/connections.htm)和分页教程([英文](https://graphql.org/learn/pagination/) [中文](https://graphql.cn/learn/pagination/))
 * 需要分页的Query增加三个可选的入参数 
 
 | 参数名 | 类型 | 描述 |
