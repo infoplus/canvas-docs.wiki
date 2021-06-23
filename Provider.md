@@ -102,7 +102,12 @@ UserConnection {
 * 注意：注解不是[指令(Directive)](https://graphql.org/learn/queries/#directives)，是canvas的第三方扩展  
 * 注解借用协议中字段、类型等的描述信息（description）的配置。
   * 格式要求为：需独占一行、@开头、第一个空格分隔其name和value（参数值）
-  * 参数值格式视具体参数而定
+  * 参数值格式视具体参数而定
+* 备注：未来此机制可能会被 [__AppliedDirective](https://www.graphql-java.com/documentation/v11/sdl-directives/) 机制替代，参考社区讨论：
+  * https://github.com/graphql/graphql-spec/issues/300
+  * https://github.com/graphql-java/graphql-java/pull/2221 
+  * https://github.com/graphql/graphql-js/pull/3047 
+  
  
 | 注解名 | 作用域 | 字段类型 | 参数值格式 | 解释 |
 |-------|--------|------|------|------|
