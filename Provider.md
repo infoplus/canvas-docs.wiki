@@ -12,6 +12,7 @@
 | 默认更新 | 修改数据    | 根据Mutation命名 |  ID  |
 | 默认删除 | 删除数据    | 暂不支持 |  ID  |
 | 增量查询 | 可被增量同步 | Disabled、Timestamp字段 | Disabled/Timestamp | 
+| 上传文件 | 支持文件上传 | 使用Multipart Form方式 | 无 | 
 | 订阅    | 可被实时同步 | 通过[MQ](MQ)实现 |  | 
 | 标准代码 | 用作代码表/下拉框 | 为字段[注解](#注解Annotation) | @code/@text | 
 | 报错 | 更友好的错误显示 | 使用错误扩展 | errors[].extensions | 
@@ -73,7 +74,12 @@ UserConnection {
 * Filter中必须支持 `Timestamp` 类型。即，支持按时间戳增量查询 
 * 类型中必须含有 Disabled 类型（`boolean`）的字段且唯一，用于作为删除标记 
 
-## 9.订阅 
+## 9.上传文件 
+* 在实现[Serve Over HTTP](https://github.com/graphql/graphql-over-http)的基础上，额外实现[Multipart Request](https://github.com/jaydenseric/graphql-multipart-request-spec)，主要异同：
+  * 两者使用同样地址、POST方法，但前者接收`application/json`请求，后者接收`multipart/form-data`请求 
+  * 前者参数名为`query` `operationName ` `query`，后者参数名为 `operations` 和 `map`
+
+## 10.订阅 
 * 参考[MQ](MQ)中topic：`datasource.cdc`
 * 更详细的解释尚待补充
 
