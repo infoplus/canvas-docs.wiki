@@ -77,7 +77,7 @@ UserConnection {
 ## 9.上传文件 
 * 在实现[Serve Over HTTP](https://github.com/graphql/graphql-over-http)的基础上，额外实现[Multipart Request](https://github.com/jaydenseric/graphql-multipart-request-spec)，主要异同：
   * 两者使用同样地址、POST方法，但前者接收`application/json`请求，后者接收`multipart/form-data`请求 
-  * 前者参数名为`query` `operationName ` `query`，后者参数名为 `operations` 和 `map`
+  * 前者参数名为`query` `operationName` 和 `query`，后者参数名为 `operations` 和 `map`
 
 ## 10.订阅 
 * 参考[MQ](MQ)中topic：`datasource.cdc`
