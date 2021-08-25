@@ -15,6 +15,7 @@
 | 上传文件 | 支持文件上传 | 使用Multipart Form方式 | 无 | 
 | 订阅    | 可被实时同步 | 通过[MQ](MQ)实现 |  | 
 | 标准代码 | 用作代码表/下拉框 | 为字段[注解](#注解Annotation) | @code/@text | 
+| 多租 | 避免租户参数影响GraphQL设计 | 使用HTTP头 | 无 | 
 | 报错 | 更友好的错误显示 | 使用错误扩展 | errors[].extensions | 
 
 
@@ -82,6 +83,17 @@ UserConnection {
 ## 10.订阅 
 * 参考[MQ](MQ)中topic：`datasource.cdc`
 * 更详细的解释尚待补充
+
+## 11.多租
+* 当Provider实现需要支持多租户时，需依次检查如下信息获得当前请求所属的租户ID：
+  1. 通过对`access_token`[内省](https://tools.ietf.org/html/rfc7662)或对`id_token`解析后获得的[tenant参数](https://github.com/ketanyun/docs/wiki/Principal#32-%E5%AF%B9-id_token-%E7%9A%84%E5%BD%B1%E5%93%8D)。
+    * 原理上，此信息为当前token的用户所在的租户、或者当前token的应用所在的租户，如过都存在，这两者相同
+  2. 当前 request.headers["X-Tenant-ID"] 
+  3. 通过GraphQL的参数，默认参数名为 `tenant`，类型 `String` 
+* 判断方式：
+  * 如果上述1-3的信息均不存在，则当前接口调用无法判断租户 
+  * 如果上述1-3的信息存在1个或多个且相等，则此信息即为当前租户ID 
+  * 如果上述1-3的信息存在多个且不相等，则此请求非法 
 
 # 附录
 
