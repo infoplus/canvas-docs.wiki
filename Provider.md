@@ -89,7 +89,7 @@ UserConnection {
   1. 通过对`access_token`[内省](https://tools.ietf.org/html/rfc7662)或对`id_token`解析后获得的[tenant参数](https://github.com/ketanyun/docs/wiki/Principal#32-%E5%AF%B9-id_token-%E7%9A%84%E5%BD%B1%E5%93%8D)。
     * 原理上，此信息为当前token的用户所在的租户、或者当前token的应用所在的租户，如过都存在，这两者相同
   2. 当前 request.headers["X-Tenant-ID"] 
-  3. 通过GraphQL的参数，默认参数名为 `tenant`，类型 `String` 
+  3. 通过 QueryString 参数（非GraphQL参数），参数名 `tenant`
 * 判断方式：
   * 如果上述1-3的信息均不存在，则当前接口调用无法判断租户 
   * 如果上述1-3的信息存在1个或多个且相等，则此信息即为当前租户ID 
