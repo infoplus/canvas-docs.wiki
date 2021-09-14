@@ -102,10 +102,10 @@ UserConnection {
 |-------|--------|------|
 | Account | String | 用户名，用于快捷权限配置、界面友好显示   |
 | Dept  | String   | 部门编码，用于快捷权限配置、界面友好显示 |
-| Disabled | Boolean |  表示该数据被假删除 |
+| Disabled | Boolean |  表示该数据被[假删除](https://en.wiktionary.org/wiki/soft_deletion) |
 | Timestamp | Int | 时间戳，精确到毫秒 |
 | UnixTimestamp | Int | Unix时间戳，精确到秒 |
-| Tenant | String | 租户标识，和 OIDC 的 jwt.domain（自定义扩展） 一致 |
+| Tenant | String | 租户标识，和 OIDC 的 [jwt.tenant（自定义扩展）](https://github.com/ketanyun/docs/wiki/Principal#32-%E5%AF%B9-id_token-%E7%9A%84%E5%BD%B1%E5%93%8D) 一致 |
 | Filter | Object/Map | 标量弱类型Filter定义 | 
 
 ## 可识别的复杂数据类型（Type）
