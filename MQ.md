@@ -26,20 +26,25 @@
 
 | Topic/Type | subject | Explained |
 |----|-------|------------| 
-| tenant.created | {domain} | 租户创建 |
-| tenant.updated | {domain} | 租户更新 |
-| tenant.deleted | {domain} | 租户删除 | 
+| tenant.created | {tenant}[1] | 租户创建 |
+| tenant.updated | {tenant} | 租户更新 |
+| tenant.deleted | {tenant} | 租户删除 | 
+| tenant.preference.changed | {tenant} | 租户配置变更 | 
 | app.created | {client-id} | 应用创建 | 
+| app.preference.changed | {client-id} | 应用配置变更 |
 | service.invoked | {服务代码} | 网关接口被调用 | 
 | user.created/updated/deleted | {openid} | 用户创建/更新/删除 |
 | user.position.created/updated/deleted | {openid} | 用户身份(三元组)创建/更新/删除 |
 | user.logout | {id-token} | 用户登出，用于OIDC后端统一登出|
+| user.preference.changed | {openid} | 用户偏好变化 | 
 | dept.created/updated/deleted | {部门代码} | 部门创建/更新/删除 |
 | post.created/updated/deleted | {岗位代码} | 岗位创建/更新/删除 |
 | datasource.cdc | {数据源ID} | 数据源数据发生变化（binlog） | 
 | infoplus.user.task_changed | {用户账号@域名} | 用户待办发生变化 | 
 | infoplus.user.cc_changed | {用户账号@域名} | 用户抄送发生变化 | 
 
+
+* [1] tenant参数参考[Multitenancy](https://github.com/ketanyun/docs/wiki/Multitenancy)
 
 # 使用方式 
 * 属于数据网关的内置功能，通过GraphQL协议进行Mutation（pub）和Subscription（sub）  
