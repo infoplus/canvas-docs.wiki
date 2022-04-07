@@ -31,6 +31,8 @@
 | tenant.deleted | {tenant} | 租户删除 | 
 | tenant.preference.changed | {tenant} | 租户配置变更 | 
 | app.created | {client-id} | 应用创建 | 
+| app.activated | {client-id} | 应用激活(租户内安装) | 
+| app.deactivated | {client-id} | 应用取消激活(租户内删除) | 
 | app.preference.changed | {client-id} | 应用配置变更 |
 | service.invoked | {服务代码} | 网关接口被调用 | 
 | user.created/updated/deleted | {openid} | 用户创建/更新/删除 |
