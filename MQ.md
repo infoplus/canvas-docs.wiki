@@ -26,13 +26,13 @@
 
 | Topic/Type | subject | Explained |
 |----|-------|------------| 
-| tenant.created | {tenant}[1] | 租户创建 |
+| tenant.created | {tenant}`[1]` | 租户创建 |
 | tenant.updated | {tenant} | 租户更新 |
 | tenant.deleted | {tenant} | 租户删除 | 
 | tenant.preference.changed | {tenant} | 租户配置变更 | 
 | app.created | {client-id} | 应用创建 | 
-| app.activated | {应用模版ID}[2] | 应用激活(租户内安装) | 
-| app.deactivated | {应用模版ID}[2] | 应用取消激活(租户内删除) | 
+| app.activated | {应用模版ID}`[2]` | 应用激活(租户内安装) | 
+| app.deactivated | {应用模版ID}`[2]` | 应用取消激活(租户内删除) | 
 | app.preference.changed | {client-id} | 应用配置变更 |
 | service.invoked | {服务代码} | 网关接口被调用 | 
 | user.created/updated/deleted | {openid} | 用户创建/更新/删除 |
