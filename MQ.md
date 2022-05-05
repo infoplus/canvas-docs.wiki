@@ -15,7 +15,7 @@
     "time" : "2018-04-05T17:31:00Z",    // 时间戳 ISO 8601 格式
     "datacontenttype" : "application/json",          // 数据内容类型，目前只支持json  
     "data" : "{\"name\":\"Alice\", \"age\":\"20\"}", // 额外数据，因消息类型而异
-    "domain": "example.com",            // 消息发布者租户（来自access_token） 
+    "tenant": "example.com",            // 消息发布者租户（来自access_token） 
     "clientid": "n7dkDbprk4JZxDCD9UyU", // 消息发布者应用（来自access_token） 
     "openid": "n7dkDbprk4JZxDCD9UyU"    // 消息发布者用户（来自access_token） 
 }
