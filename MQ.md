@@ -8,7 +8,7 @@
 ```javascript
 {
     "specversion" : "1.0",
-    "type" : "user.created",    // 和Topic一致，一般是 命名空间.数据类型.事件 的命名规范
+    "type" : "user.created",            // 和Topic一致，一般是 命名空间.数据类型.事件 的命名规范
     "source" : "XsFvzALh6KiMJ8tLa7G3",  // URI Reference格式，目前默认使用应用的client-id
     "subject" : "202103704",            // 对应与type中类型的id，如学工号
     "id" : "A234-1234-1234",            // 消息id，source+id 需唯一
@@ -31,8 +31,8 @@
 | tenant.deleted | {tenant} | 租户删除 | 
 | tenant.preference.changed | {tenant} | 租户配置变更 | 
 | app.created | {client-id} | 应用创建 | 
-| app.activated | {应用模版ID}`[2]` | 应用激活(租户内安装) | 
-| app.deactivated | {应用模版ID}`[2]` | 应用取消激活(租户内删除) | 
+| app.activated | {应用模版ID}`[2]` | 应用激活(租户`[3]`内安装) | 
+| app.deactivated | {应用模版ID}`[2]` | 应用取消激活(租户`[3]`内删除) | 
 | app.preference.changed | {client-id} | 应用配置变更 |
 | service.invoked | {服务代码} | 网关接口被调用 | 
 | user.created/updated/deleted | {openid} | 用户创建/更新/删除 |
@@ -47,8 +47,8 @@
 
 
 * [1] tenant参数参考[Multitenancy](https://github.com/ketanyun/docs/wiki/Multitenancy)
-* [2] 和[WorkspaceAPI](https://github.com/ketanyun/docs/wiki/WorkspaceAPI)中的TQ2查询的id参数相同 
-  * 应用激活/取消激活所属的租户信息，在 `data.tenant` 获取。
+* [2] 和 [WorkspaceAPI](https://github.com/ketanyun/docs/wiki/WorkspaceAPI) 中的 [TQ2] 查询的 `id` 参数相同 
+* [3] 应用激活/取消激活所属的租户信息，在 `data.tenant` 获取。
 
 # 使用方式 
 * 属于数据网关的内置功能，通过GraphQL协议进行Mutation（pub）和Subscription（sub）  
