@@ -48,6 +48,7 @@
 
 * [1] tenant参数参考[Multitenancy](https://github.com/ketanyun/docs/wiki/Multitenancy)
 * [2] 和[WorkspaceAPI](https://github.com/ketanyun/docs/wiki/WorkspaceAPI)中的TQ2查询的id参数相同 
+  * 应用激活/取消激活所属的租户信息，在 `data.tenant` 获取。
 
 # 使用方式 
 * 属于数据网关的内置功能，通过GraphQL协议进行Mutation（pub）和Subscription（sub）  
