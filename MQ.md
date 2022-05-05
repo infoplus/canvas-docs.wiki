@@ -31,8 +31,8 @@
 | tenant.deleted | {tenant} | 租户删除 | 
 | tenant.preference.changed | {tenant} | 租户配置变更 | 
 | app.created | {client-id} | 应用创建 | 
-| app.activated | {client-id} | 应用激活(租户内安装) | 
-| app.deactivated | {client-id} | 应用取消激活(租户内删除) | 
+| app.activated | {应用模版ID}[2] | 应用激活(租户内安装) | 
+| app.deactivated | {应用模版ID}[2] | 应用取消激活(租户内删除) | 
 | app.preference.changed | {client-id} | 应用配置变更 |
 | service.invoked | {服务代码} | 网关接口被调用 | 
 | user.created/updated/deleted | {openid} | 用户创建/更新/删除 |
@@ -47,6 +47,7 @@
 
 
 * [1] tenant参数参考[Multitenancy](https://github.com/ketanyun/docs/wiki/Multitenancy)
+* [2] 和[WorkspaceAPI](https://github.com/ketanyun/docs/wiki/WorkspaceAPI)中的TQ2查询的id参数相同 
 
 # 使用方式 
 * 属于数据网关的内置功能，通过GraphQL协议进行Mutation（pub）和Subscription（sub）  
