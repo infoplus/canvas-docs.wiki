@@ -94,6 +94,7 @@ UserConnection {
   * 如果上述1-3的信息均不存在，则当前接口调用无法判断租户 
   * 如果上述1-3的信息存在1个或多个且相等，则此信息即为当前租户ID 
   * 如果上述1-3的信息存在多个且不相等，则此请求非法 
+* 额外参考：[Multitenancy](https://github.com/ketanyun/docs/wiki/Multitenancy)
 
 # 附录
 
