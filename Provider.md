@@ -16,6 +16,7 @@
 | 订阅    | 可被实时同步 | 通过[MQ](MQ)实现 |  | 
 | 标准代码 | 用作代码表/下拉框 | 为字段[注解](#注解Annotation) | @code/@text | 
 | 多租 | 避免租户参数影响GraphQL设计 | 使用HTTP头 | 无 | 
+| 令牌参数 | 避免用户、应用参数影响GraphQL设计 | 使用URL参数 | 无 | 
 | 报错 | 更友好的错误显示 | 使用错误扩展 | errors[].extensions | 
 
 
@@ -95,6 +96,16 @@ UserConnection {
   * 如果上述1-3的信息存在1个或多个且相等，则此信息即为当前租户ID 
   * 如果上述1-3的信息存在多个且不相等，则此请求非法 
 * 额外参考：[Multitenancy](https://github.com/ketanyun/docs/wiki/Multitenancy)
+
+## 12.令牌参数
+* 和`多租`机制类似，为了避免不同类型`access_token`含有的信息不同影响GraphQL接口设计，本节旨在GraphQL协议之外定义`用户`、`应用`的信息的表达方式。
+### 用户
+* 格式：通过 QueryString 传参，参数名 `openid`（优先）、`account`（由网关转化为和服务[Principal](https://github.com/ketanyun/docs/wiki/Principal)相同）
+* 验证：对于用户授权的token，此参数应不传递，或与token中用户一致
+## 应用
+* 格式：通过 QueryString 传参，参数名 `client`
+* 验证：仅服务端允许应用获取其他应用信息时才可需检测此参数 
+
 
 # 附录
 
