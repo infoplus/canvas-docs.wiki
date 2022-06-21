@@ -102,7 +102,7 @@ UserConnection {
 ### 用户
 * 格式：通过 QueryString 传参，参数名 `openid`（优先）、`account`（由网关转化为和服务[Principal](https://github.com/ketanyun/docs/wiki/Principal)相同）
 * 验证：对于用户授权的token，此参数应不传递，或与token中用户一致
-## 应用
+### 应用
 * 格式：通过 QueryString 传参，参数名 `client`
 * 验证：仅服务端允许应用获取其他应用信息时才可需检测此参数 
 
