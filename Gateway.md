@@ -55,7 +55,7 @@
             <td>基于数据库自动生成的Graph数据类型及其增删改查操作</td>
         </tr>
         <tr>
-            <td><b>infoplus-graphql</b></td>
+            <td><b>infoplus_data</b></td>
             <td>流程数据</td>
             <td>基于InfoPlus流程Xml自动生成的数据类型的查询</td>
         </tr>
