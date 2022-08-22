@@ -49,6 +49,7 @@ Filter: {
 | lt  | 小于 | Number | 
 | gte  | 大于等于 | Number | 
 | lte  | 小于等于 | Number | 
+| bt  | Between，相当于gte & lte| Number | 
 
 # 其他说明
 
