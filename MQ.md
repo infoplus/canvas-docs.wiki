@@ -59,7 +59,7 @@
 
 ```javascript 
 [{
-  "kind": [insert|update|delete|alter|create], // 执行的操作类型
+  "kind": [insert|update|delete|alter|create|drop], // DB执行的操作
   "type": {string},     // GraphQL类型名
   "table": {string},    // 数据库表名
   "key": {string},      // 主键值，对应GraphQL类型中的ID字段（可选）
