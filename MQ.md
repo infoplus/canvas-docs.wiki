@@ -53,6 +53,18 @@
   * `data.tenant` 为当前应用激活的[租户编码](https://github.com/ketanyun/docs/wiki/Multitenancy) 
   * `data.temlateId` 和 [WorkspaceAPI](https://github.com/ketanyun/docs/wiki/WorkspaceAPI) 中的 [TQ2] 查询的 `id` 参数一致 
 
+# Data结构
+* 不同的Topic对应的data的数据结构不同，本节按Topic定义同其对应的data结构 
+## datasource.cdc 
+```json
+[{
+  "kind": [insert|update|delete|alter|create], // 执行的操作类型
+  "type": {string},     // GraphQL类型名
+  "table": {string},    // 数据库表名
+  "key": {string},      // 主键值，对应GraphQL类型中的ID字段（可选）
+}]
+```
+
 # 使用方式 
 * 属于数据网关的内置功能，通过GraphQL协议进行Mutation（pub）和Subscription（sub）  
 * pub接口 
