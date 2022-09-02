@@ -56,7 +56,8 @@
 # Data结构
 * 不同的Topic对应的data的数据结构不同，本节按Topic定义同其对应的data结构 
 ## datasource.cdc 
-```json
+
+```javascript 
 [{
   "kind": [insert|update|delete|alter|create], // 执行的操作类型
   "type": {string},     // GraphQL类型名
