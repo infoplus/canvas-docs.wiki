@@ -49,7 +49,7 @@ Filter: {
 | lt  | 小于 | Number | 
 | gte  | 大于等于 | Number | 
 | lte  | 小于等于 | Number | 
-| bt  | Between，相当于gte & lte| Number | 
+| bt  | Between，相当于gte & lte| [Number,Number] | 
 
 # 其他说明
 
@@ -59,7 +59,9 @@ Filter: {
 * 函数使用，纯概念，尚未实现 
   * dept: { in: closure("计算机系"，-INF）}      // dept 字段在计算机系所在部门树的节点的祖先路径上 
 * 参数可以使用一些和用户三元组有关的内置变量，这包括：
-  * $ACCOUNT：当前用户账号 
+  * $ACCOUNT：当前用户账号，参考[Principal](https://github.com/ketanyun/docs/wiki/Principal)
+  * $OPENID：当前用户openid 
+  * $USERCODE：当前用户usercode
   * $DEPTS：当前用户有权限的部门列表 (待议)
   * $BIZES: 当前用户有权限的业务列表 (待议) 
   * $DEPT_BIZES：当前用户有权限的（部门:业务）组合列表 (待议)   
