@@ -60,6 +60,7 @@
 ```javascript 
 [{
   "kind": [insert|update|delete|alter|create|drop], // DB执行的操作
+  "service": {string},  // GraphQL服务名
   "type": {string},     // GraphQL类型名
   "table": {string},    // 数据库表名
   "key": {string},      // 主键值，对应GraphQL类型中的ID字段（可选）
