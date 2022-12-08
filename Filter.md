@@ -61,7 +61,7 @@ Filter: {
 * 参数可以使用一些和用户三元组有关的内置变量，这包括：
   * $ACCOUNT：当前用户账号，参考[Principal](https://github.com/ketanyun/docs/wiki/Principal)
   * $OPENID：当前用户openid 
-  * $USERCODE：当前用户usercode
+  * $USERCODES：当前用户的usercode列表 
   * $DEPTS：当前用户有权限的部门列表 (待议)
   * $BIZES: 当前用户有权限的业务列表 (待议) 
   * $DEPT_BIZES：当前用户有权限的（部门:业务）组合列表 (待议)   
