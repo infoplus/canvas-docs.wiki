@@ -1,1 +1,1 @@
-已迁移至 [科探云Wiki](https://github.com/infoplus/canvas-docs/wiki/MQ)， 2023/02/20 
+已迁移至 [科探云Wiki](https://github.com/ketanyun/docs/wiki/MQ)， 2023/02/20 
