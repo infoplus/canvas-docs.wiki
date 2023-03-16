@@ -209,7 +209,8 @@ type Mutation {
   ]
 }
 ```
-* 通用错误码参考
+* 通用错误码参考 
+
 | Code | Explained |
 |------|------------|
 | ACCESS_TOKEN_INVALID | access_token 无效（内省时inactive） |
