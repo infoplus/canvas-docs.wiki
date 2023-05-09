@@ -100,7 +100,7 @@ UserConnection {
 ## 12.令牌参数
 * 和`多租`机制类似，为了避免不同类型`access_token`含有的信息不同影响GraphQL接口设计，本节旨在GraphQL协议之外定义`用户`、`应用`的信息的表达方式。
 ### 用户
-* 格式：通过 QueryString 传参，参数名 `openid`（优先）、`account`（由网关转化为和服务[Principal](https://github.com/ketanyun/docs/wiki/Principal)相同）
+* 格式：通过 QueryString 传参，参数名 `openid`（优先）、`user`（由网关转化为和服务[Principal](https://github.com/ketanyun/docs/wiki/Principal)相同）
 * 验证：对于用户授权的token，此参数应不传递，或与token中用户一致
 ### 应用
 * 格式：通过 QueryString 传参，参数名 `client`
