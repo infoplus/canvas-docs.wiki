@@ -59,10 +59,14 @@ UserConnection {
 ## 4.排序 
 * Query中存在`order`参数，类型为string，格式："字段1 [desc|asc][, 字段2 ...]"
 
-## 5.默认查询
-* 类型名首字母大写，比如 `User`
-* 需实现以类型名同名或者复数的查询，首字母小写，比如 `users` 
-* 复数的方式，遵循英语规范，参考实现[js pluralize](https://github.com/blakeembrey/pluralize)
+## 5.默认查询 
+* 有两种方式来判定一个 `query` 是否是该类型的默认查询：
+* 方式一：根据注解显式指定
+  * 通过 `@DefaultQuery` 注解（参考附录对于注解机制的扩展） 
+* 方式二：根据命名隐式推断
+  * 比如，对于类型名首字母大写，比如 `User`
+    * 需实现以类型名同名或者复数的查询，首字母小写，比如 `users` 
+    * 复数的方式，遵循英语规范，参考实现[js pluralize](https://github.com/blakeembrey/pluralize)
 
 ## 6.默认变更
 * 实现 userMutation
