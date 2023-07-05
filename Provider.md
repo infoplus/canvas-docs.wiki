@@ -153,12 +153,14 @@ UserConnection {
 | @parent| 字段定义 | String | - |  代码表项父值 |
 | @index | 字段定义 | Int | - |  代码表项排序 |
 | @description | 字段定义 | String | - |  代码表项描述 |
-| @tags | 类型/查询变更定义 | - | [Tags](Tags) | 标签分类 |
+| @tags | 类型/操作定义 | - | [Tags](Tags) | 标签分类 |
 | @category | 类型定义 | - | Enum(`code`) |  是否属于代码表类型 |
-| @log | 查询变更定义 | - | [Expression](Expression)[ Enum(`V` `I` `W` `E`)] | 记录日志的格式化串 |
+| @log | 操作定义 | - | [Expression](Expression)[ Enum(`V` `I` `W` `E`)] | 记录日志的格式化串 |
 | @defaultQuery | 查询定义 | - | - | 默认查询 | 
 | @defaultUpdate | 变更定义 | - | - | 默认更新 | 
 | @defaultDelete | 变更定义 | - | - | 默认删除 | 
+| @dataFilter | Schema | - | 代码 描述 | 定义数据过滤器描述，可多行 | 
+| @dataFilters | 操作定义 | - | 代码1 代码2 ...  | 定义该操作支持哪些数据过滤器 | 
 
 * @log参数格式解释：
   * Expression需为字符串表达式，如不以"="开头，视为普通字符串，具体参考[Expression文档](Expression)
