@@ -8,9 +8,9 @@
 | 分页    | 生成分页界面 | 修改入参和返回类型 | *Connection/*Edge/Node等|
 | 搜索    | 支持关键字搜索 | 实现keywords参数  | 无 |
 | 排序    | 按字段排序    | 实现order参数  | 无 |
-| 默认查询 | 预览数据      | 根据Query命名    |  |
-| 默认更新 | 修改数据    | 根据Mutation命名 |  ID  |
-| 默认删除 | 删除数据    | 暂不支持 |  ID  |
+| 默认查询 | 预览数据      | 根据Query命名或注解    |  |
+| 默认更新 | 修改数据    | 根据Mutation命名或注解 |  ID  |
+| 默认删除 | 删除数据    | 根据Mutation命名或注解 |  ID  |
 | 增量查询 | 可被增量同步 | Disabled、Timestamp字段 | Disabled/Timestamp | 
 | 上传文件 | 支持文件上传 | 使用Multipart Form方式 | 无 | 
 | 订阅    | 可被实时同步 | 通过[MQ](MQ)实现 |  | 
