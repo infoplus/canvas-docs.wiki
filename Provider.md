@@ -161,11 +161,16 @@ UserConnection {
 | @defaultDelete | 变更定义 | - | - | 默认删除 | 
 | @dataFilter | Schema | - | 代码 描述 | 定义数据过滤器描述，可多行 | 
 | @dataFilters | 操作定义 | - | 代码1 代码2 ...  | 定义该操作支持哪些数据过滤器 | 
+| @privilege | 操作定义 | - | 字段1 字段2 ...  | 定义特权操作/字段，需持有 `privilege` scope | 
 
 * @log参数格式解释：
   * Expression需为字符串表达式，如不以"="开头，视为普通字符串，具体参考[Expression文档](Expression)
   * (暂不支持，2021/04/13)[Expression](Expression)"="开头时，可通过$语法引用变量    
   * 表达式后面可选跟 "{空格}{日志级别}"：`V`(明细)、`I`(信息)、`W`(警告)、`E`(错误)  
+
+@privilege参数格式解释：
+  * 无参数视为该操作为特权操作，无论查询任何字段
+  * 如果指定字段列表，仅当查询这些参数时才会视为执行特权操作 
 
 * 参考范例 
 ```graphql 
