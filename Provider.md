@@ -169,9 +169,28 @@ UserConnection {
   * (暂不支持，2021/04/13)[Expression](Expression)"="开头时，可通过$语法引用变量    
   * 表达式后面可选跟 "{空格}{日志级别}"：`V`(明细)、`I`(信息)、`W`(警告)、`E`(错误)  
 
-@privilege参数格式解释：
+* @privilege参数格式解释：
   * 无参数视为该操作为特权操作，无论查询任何字段
   * 如果指定字段列表，仅当查询这些参数时才会视为执行特权操作 
+
+* @feature注解举例：
+```graphql
+# 例1：listNews 需要 license，不限 license 的 feature
+# @feature
+listNews() : [ News ]
+```
+```graphql
+# 例2：listNews 需要 license，且 license 包括 "news" 功能点
+# @feature "news"
+listNews() : [ News ]
+```
+```graphql
+# 例3：listNews 需要 license，且 license 包括 "news" 和 "notification" 功能点 
+# @feature "news"
+# @feature "notification"
+listNews() : [ News ]
+```
+
 
 * 参考范例 
 ```graphql 
