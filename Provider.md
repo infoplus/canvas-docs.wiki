@@ -164,16 +164,16 @@ UserConnection {
 | @privilege | 操作定义 | - | 字段1 字段2 ...  | 定义特权操作/字段，需持有 `privilege` scope | 
 | @feature | 操作定义 | - | [功能点]  | 定义授权操作。功能点可空（默认）、可多条，定义参考 [QService](https://github.com/ketanyun/docs/wiki/QService) | 
 
-* @log参数格式解释：
+* `@log` 参数格式解释：
   * Expression需为字符串表达式，如不以"="开头，视为普通字符串，具体参考[Expression文档](Expression)
   * (暂不支持，2021/04/13)[Expression](Expression)"="开头时，可通过$语法引用变量    
   * 表达式后面可选跟 "{空格}{日志级别}"：`V`(明细)、`I`(信息)、`W`(警告)、`E`(错误)  
 
-* @privilege参数格式解释：
+* `@privilege` 参数格式解释：
   * 无参数视为该操作为特权操作，无论查询任何字段
   * 如果指定字段列表，仅当查询这些参数时才会视为执行特权操作 
 
-* @feature注解举例：
+* `@feature` 注解举例：
 ```graphql
 # 例1：listNews 需要 license，不限 license 的 feature
 # @feature
