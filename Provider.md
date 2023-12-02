@@ -162,7 +162,7 @@ UserConnection {
 | @dataFilter | Schema | - | 代码 描述 | 定义数据过滤器描述，可多行 | 
 | @dataFilters | 操作定义 | - | 代码1 代码2 ...  | 定义该操作支持哪些数据过滤器 | 
 | @privilege | 操作定义 | - | 字段1 字段2 ...  | 定义特权操作/字段，需持有 `privilege` scope | 
-| @feature | 操作定义 | - | [功能点]  | 定义授权操作。功能点可空（默认）、可多条，定义参考 [QService](https://github.com/ketanyun/docs/wiki/QService) | 
+| @feature | 操作定义 | - | [功能点:数据类型]  | 定义授权操作。功能点可空（默认）、可多条，定义参考 [QService](https://github.com/ketanyun/docs/wiki/QService) | 
 
 * `@log` 参数格式解释：
   * Expression需为字符串表达式，如不以"="开头，视为普通字符串，具体参考[Expression文档](Expression)
@@ -189,6 +189,11 @@ listNews() : [ News ]
 # @feature "news"
 # @feature "notification"
 listNews() : [ News ]
+```
+```graphql
+# 例4：createNews 授权最多只允许 10000 用户，需 maxUsers 功能点，网关会注入同名参数
+# @feature "maxUsers:integer"
+createNews(model: News, maxUsers: Int) : News 
 ```
 
 
