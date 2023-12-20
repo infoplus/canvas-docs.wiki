@@ -254,5 +254,6 @@ type Mutation {
 |------|------------|
 | ACCESS_TOKEN_INVALID | access_token 无效（内省时inactive） |
 | ACCESS_DENIED   | 无权限 | 
+| OIDC_BC_LOGOUT | 当前会话已登出（Back-Channel 统一登出） |
 
 
