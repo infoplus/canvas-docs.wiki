@@ -158,7 +158,7 @@ UserConnection {
 | @description | 字段定义 | String | - |  代码表项描述 |
 | @tags | 类型/操作定义 | String[] | - | 参考 [Tags](https://github.com/ketanyun/docs/wiki/Tags) |
 | @category | 类型定义 | String | - |  是否代码表，Enum("code") |
-| @log | 操作定义 | [Expression](Expression) | level=Enum(`V` `I` `W` `E`)] | 记录日志的格式化串 |
+| @log | 操作定义 | [Expression](Expression) | level | 记录日志的格式化串 |
 | @defaultQuery | 查询定义 | - | - | 默认查询 | 
 | @defaultUpdate | 变更定义 | - | - | 默认更新 | 
 | @defaultDelete | 变更定义 | - | - | 默认删除 | 
@@ -170,43 +170,15 @@ UserConnection {
 
 
 ### `@log` 参数格式解释：
-  * Expression需为字符串表达式，如不以"="开头，视为普通字符串，具体参考[Expression文档](Expression)
-  * (暂不支持，2021/04/13)[Expression](Expression)"="开头时，可通过$语法引用变量    
-  * 表达式后面可选跟 "{空格}{日志级别}"：`V`(明细)、`I`(信息)、`W`(警告)、`E`(错误)  
+  * 表达式参考[Expression文档](Expression)，如不以"="开头，视为普通字符串，否则支持$引用变量
+  * level参数枚举：`V`(明细)、`I`(信息)、`W`(警告)、`E`(错误)  
+  * 参考范例 
 
-### `@privilege` 参数格式解释：
-  * 无参数视为该操作为特权操作，无论查询任何字段
-  * 如果指定字段列表，仅当查询这些参数时才会视为执行特权操作 
-
-### `@feature` 注解举例：
-```graphql
-# 例1：listNews 需要 license，不限 license 的 feature
-# @feature
-listNews() : [ News ]
-```
-```graphql
-# 例2：listNews 需要 license，且 license 包括 "news" 功能点
-# @feature "news"
-listNews() : [ News ]
-```
-```graphql
-# 例3：listNews 需要 license，且 license 包括 "news" 和 "notification" 功能点 
-# @feature "news"
-# @feature "notification"
-listNews() : [ News ]
-```
-```graphql
-# 例4：createNews 授权最多只允许 10000 用户，需 maxUsers 功能点，网关会注入同名参数
-# @feature "maxUsers:integer"
-createNews(model: News, maxUsers: Int) : News 
-```
-
-* 参考范例 
 ```graphql 
 """
 用户
-@category code
-@tags 内置, 人事
+@category("code")
+@tags({"内置", "人事"})
 """
 type User {
     id : String!
@@ -222,11 +194,38 @@ type User {
 
 type Mutation {
     """
-    @log ="删除用户成功:$name" W
+    @log(value="=删除用户成功:$name", level="W")
     """
     deleteUser(id: String!): User
 }
 ``` 
+
+### `@privilege` 参数格式解释：
+  * 无参数视为该操作为特权操作，无论查询任何字段
+  * 如果指定字段列表，仅当查询这些参数时才会视为执行特权操作 
+
+### `@feature` 注解举例：
+```graphql
+# 例1：listNews 需要 license，不限 license 的 feature
+# @feature
+listNews() : [ News ]
+```
+```graphql
+# 例2：listNews 需要 license，且 license 包括 "news" 功能点
+# @feature("news")
+listNews() : [ News ]
+```
+```graphql
+# 例3：listNews 需要 license，且 license 包括 "news" 和 "notification" 功能点 
+# @feature("news")
+# @feature("notification")
+listNews() : [ News ]
+```
+```graphql
+# 例4：createNews 授权最多只允许 10000 用户，需 maxUsers 功能点，网关会注入同名参数
+# @feature(value="maxUsers", type=integer")
+createNews(model: News, maxUsers: Int) : News 
+```
 
 ### `@reference` 注解
 * 格式举例：
