@@ -165,7 +165,7 @@ UserConnection {
 | @dataFilter | Schema | String | description | 定义数据过滤器描述，可多行 | 
 | @dataFilters | 操作定义 | String[] | - | 定义该操作支持哪些数据过滤器 | 
 | @privilege | 操作定义 | 字段[] | - | 定义特权操作/字段，需持有 `privilege` scope | 
-| @feature | 操作定义 | String | type | 定义授权操作。功能点可空（默认）、可多条，定义参考 [QService](https://github.com/ketanyun/docs/wiki/QService) | 
+| @feature | 操作定义 | String | type | 标识该操作需[QLicense](https://github.com/ketanyun/docs/wiki/QLicense)授权 | 
 | @reference | 字段定义 | String | - | 定义该字段对外部类型的引用 | 
 
 
