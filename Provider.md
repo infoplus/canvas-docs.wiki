@@ -201,10 +201,6 @@ listNews() : [ News ]
 createNews(model: News, maxUsers: Int) : News 
 ```
 
-### `@reference` 注解解释：
-* 格式举例：@reference(value="iam/User", key="ID")，key可选
-
-
 * 参考范例 
 ```graphql 
 """
@@ -231,6 +227,12 @@ type Mutation {
     deleteUser(id: String!): User
 }
 ``` 
+
+### `@reference` 注解
+* 格式举例：
+```java
+@reference(value="iam/User", key="ID")，key可选
+```
 
 ## 错误扩展 
 * 格式：
