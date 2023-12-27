@@ -136,7 +136,10 @@ UserConnection {
 ## 注解(Annotation）
 * 注解不是[指令(Directive)](https://graphql.org/learn/queries/#directives)，是canvas的第三方扩展  
 * 注解借用协议中字段、类型等的描述信息（description）的配置。
-  * 格式要求为：需独占一行、@开头、第一个空格分隔其name和value（参数值）
+  * 格式：独占一行，格式同java语言注解，形如 @name(value=xxx, param=xxx, ...) 
+    * 无参数时，括号可省略 
+    * 仅有value时，`value=`部分可省略 
+  * 格式（旧）：需独占一行、@开头、第一个空格分隔其name和value（参数值）
   * 参数值格式视具体参数而定 
 * 注解大小写敏感
 * 备注：未来此机制可能会被 [__AppliedDirective](https://www.graphql-java.com/documentation/v11/sdl-directives/) 机制替代，参考社区讨论：
@@ -163,17 +166,19 @@ UserConnection {
 | @dataFilters | 操作定义 | - | 代码1 代码2 ...  | 定义该操作支持哪些数据过滤器 | 
 | @privilege | 操作定义 | - | 字段1 字段2 ...  | 定义特权操作/字段，需持有 `privilege` scope | 
 | @feature | 操作定义 | - | [功能点:数据类型]  | 定义授权操作。功能点可空（默认）、可多条，定义参考 [QService](https://github.com/ketanyun/docs/wiki/QService) | 
+| @reference | 字段定义 | - | 类型名 | - | 定义该字段对外部类型的引用 | 
 
-* `@log` 参数格式解释：
+
+### `@log` 参数格式解释：
   * Expression需为字符串表达式，如不以"="开头，视为普通字符串，具体参考[Expression文档](Expression)
   * (暂不支持，2021/04/13)[Expression](Expression)"="开头时，可通过$语法引用变量    
   * 表达式后面可选跟 "{空格}{日志级别}"：`V`(明细)、`I`(信息)、`W`(警告)、`E`(错误)  
 
-* `@privilege` 参数格式解释：
+### `@privilege` 参数格式解释：
   * 无参数视为该操作为特权操作，无论查询任何字段
   * 如果指定字段列表，仅当查询这些参数时才会视为执行特权操作 
 
-* `@feature` 注解举例：
+### `@feature` 注解举例：
 ```graphql
 # 例1：listNews 需要 license，不限 license 的 feature
 # @feature
@@ -195,6 +200,9 @@ listNews() : [ News ]
 # @feature "maxUsers:integer"
 createNews(model: News, maxUsers: Int) : News 
 ```
+
+### `@reference` 注解解释：
+* 格式举例：@reference(value="iam/User", key="ID")，key可选
 
 
 * 参考范例 
