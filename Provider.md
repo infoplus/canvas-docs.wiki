@@ -148,25 +148,25 @@ UserConnection {
   * https://github.com/graphql/graphql-js/pull/3047 
   
  
-| 注解名 | 作用域 | 字段类型 | 参数值格式 | 解释 |
+| 注解名 | 作用域 | value类型 | 其他参数 | 解释 |
 |-------|--------|------|------|------|
-| @code | 字段定义 | String | - |代码表值 |
-| @text | 字段定义 | String | - |  可显示内容 |
-| @name | 字段定义 | String | - |  可显示内容，但text更为优先 |
-| @parent| 字段定义 | String | - |  代码表项父值 |
+| @code | 字段定义 | - | - |代码表值 |
+| @text | 字段定义 | - | - |  可显示内容 |
+| @name | 字段定义 | - | - |  可显示内容，但text更为优先 |
+| @parent| 字段定义 | - | - |  代码表项父值 |
 | @index | 字段定义 | Int | - |  代码表项排序 |
 | @description | 字段定义 | String | - |  代码表项描述 |
-| @tags | 类型/操作定义 | - | [Tags](https://github.com/ketanyun/docs/wiki/Tags) | 标签分类 |
-| @category | 类型定义 | - | Enum(`code`) |  是否属于代码表类型 |
-| @log | 操作定义 | - | [Expression](Expression)[ Enum(`V` `I` `W` `E`)] | 记录日志的格式化串 |
+| @tags | 类型/操作定义 | String[] | - | 参考 [Tags](https://github.com/ketanyun/docs/wiki/Tags) |
+| @category | 类型定义 | String | - |  是否代码表，Enum("code") |
+| @log | 操作定义 | [Expression](Expression) | level=Enum(`V` `I` `W` `E`)] | 记录日志的格式化串 |
 | @defaultQuery | 查询定义 | - | - | 默认查询 | 
 | @defaultUpdate | 变更定义 | - | - | 默认更新 | 
 | @defaultDelete | 变更定义 | - | - | 默认删除 | 
-| @dataFilter | Schema | - | 代码 描述 | 定义数据过滤器描述，可多行 | 
-| @dataFilters | 操作定义 | - | 代码1 代码2 ...  | 定义该操作支持哪些数据过滤器 | 
-| @privilege | 操作定义 | - | 字段1 字段2 ...  | 定义特权操作/字段，需持有 `privilege` scope | 
-| @feature | 操作定义 | - | [功能点:数据类型]  | 定义授权操作。功能点可空（默认）、可多条，定义参考 [QService](https://github.com/ketanyun/docs/wiki/QService) | 
-| @reference | 字段定义 | - | 类型名 | - | 定义该字段对外部类型的引用 | 
+| @dataFilter | Schema | String | description | 定义数据过滤器描述，可多行 | 
+| @dataFilters | 操作定义 | String[] | - | 定义该操作支持哪些数据过滤器 | 
+| @privilege | 操作定义 | 字段[] | - | 定义特权操作/字段，需持有 `privilege` scope | 
+| @feature | 操作定义 | String | type | 定义授权操作。功能点可空（默认）、可多条，定义参考 [QService](https://github.com/ketanyun/docs/wiki/QService) | 
+| @reference | 字段定义 | String | - | 定义该字段对外部类型的引用 | 
 
 
 ### `@log` 参数格式解释：
