@@ -166,7 +166,7 @@ UserConnection {
 | @dataFilters | 操作定义 | String[] | - | 定义该操作支持哪些数据过滤器 | 
 | @privilege | 操作定义 | 字段[] | - | 定义特权操作/字段，需持有 `privilege` scope | 
 | @feature | 操作定义 | String | type | 标识该操作需[QLicense](https://github.com/ketanyun/docs/wiki/QLicense)授权 | 
-| @reference | 字段定义 | String | - | 定义该字段对外部类型的引用 | 
+| @reference | 字段定义 | String | key, text | 定义该字段对外部类型的引用 | 
 
 
 ### `@log` 参数格式解释：
@@ -230,7 +230,7 @@ createNews(model: News, maxUsers: Int) : News
 ### `@reference` 注解
 * 格式举例：
 ```java
-@reference(value="iam/User", key="ID")，key可选
+@reference(value="iam/User", key="openid", text="trueName")，key、text可选
 ```
 
 ## 错误扩展 
