@@ -1,4 +1,5 @@
 # 概述 
+* 本文档定义后端服务接口（Provider）的实现标准，该标准可以使该微服务更好的集成到[数据网关](Gateway)中
 * Provider必须实现[GraphQL规范](https://graphql.org/)
 * 为了更好的利用[数据网关](Gateway)的功能，需实现分页、查询、默认操作等，扩展规范如下： 
 
