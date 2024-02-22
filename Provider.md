@@ -157,7 +157,7 @@ UserConnection {
 | @parent| 字段定义 | - | - |  代码表项父值 |
 | @index | 字段定义 | Int | - |  代码表项排序 |
 | @label | 字段/类型/操作 | String | - | 人读显示名 |
-| @description | 字段/类型/操作 | String | logic(逻辑条件)、validity(有效性) |  人读描述信息，未给出时取常规注释部分 |
+| @description | 字段/类型/操作 | String | logic,validity |  人读描述信息，未给出时取常规注释部分 |
 | @tags | 类型/操作定义 | String[] | - | 参考 [Tags](https://github.com/ketanyun/docs/wiki/Tags) |
 | @category | 类型定义 | String | - |  是否代码表，Enum("code") |
 | @log | 操作定义 | [Expression](Expression) | level | 记录日志的格式化串 |
@@ -168,8 +168,13 @@ UserConnection {
 | @dataFilters | 操作定义 | String[] | - | 定义该操作支持哪些数据过滤器 | 
 | @privilege | 操作定义 | 字段[] | - | 定义特权操作/字段，需持有 `privilege` scope | 
 | @feature | 操作定义 | String | type | 标识该操作需[QLicense](https://github.com/ketanyun/docs/wiki/QLicense)授权 | 
-| @reference | 字段定义 | String | key, text | 定义该字段对外部类型的引用 | 
+| @reference | 字段定义 | String | key,text | 定义该字段对外部类型的引用 | 
+| @internal | 字段/类型/操作 | - | - | 表明该结构/操作内部使用，不保证稳定性 | 
+| @tokenType | 操作 | String | - | 授权类型，如 `u` `s` `u/s`，默认 `u/s` | 
 
+### `@description` 参数解释：
+  * `logic`：描述参数的使用场景，如约束条件、逻辑等
+  * `validity`：描述参数的有效性，比如枚举、代码表引用、外键约束等
 
 ### `@log` 参数格式解释：
   * 表达式参考[Expression文档](Expression)，如不以"="开头，视为普通字符串，否则支持$引用变量
