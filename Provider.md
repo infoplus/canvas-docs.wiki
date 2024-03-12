@@ -156,8 +156,8 @@ UserConnection {
 | @name | 字段定义 | - | - |  可显示内容，但text更为优先 |
 | @parent| 字段定义 | - | - |  代码表项父值 |
 | @index | 字段定义 | Int | - |  代码表项排序 |
-| @label | 字段/类型/操作 | String | - | 人读显示名 |
-| @description | 字段/类型/操作 | String | logic,validity |  人读描述信息，未给出时取常规注释部分 |
+| @label | 字段/类型/操作 | String | - | 人读显示名。未给出取常规注释（当长度>10） |
+| @description | 字段/类型/操作 | String | logic,validity |  人读描述。未给出取常规注释（当长度>10） |
 | @tags | 类型/操作定义 | String[] | - | 参考 [Tags](https://github.com/ketanyun/docs/wiki/Tags) |
 | @category | 类型定义 | String | - |  是否代码表，Enum("code") |
 | @log | 操作定义 | [Expression](Expression) | level | 记录日志的格式化串 |
