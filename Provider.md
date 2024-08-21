@@ -160,7 +160,7 @@ UserConnection {
 | @description | 字段/类型/操作 | String | logic,validity |  人读描述。未给出取常规注释（当长度>10） |
 | @tags | 类型/操作定义 | String[] | - | 参考 [Tags](https://github.com/ketanyun/docs/wiki/Tags) |
 | @category | 类型定义 | String | - |  是否代码表，Enum("code") |
-| @log | 操作定义 | [Expression](Expression) | level | 记录日志的格式化串 |
+| @log | 操作定义 | [Expression](Expression) | level,detail | 记录日志的格式化串 |
 | @defaultQuery | 查询定义 | - | - | 默认查询 | 
 | @defaultUpdate | 变更定义 | - | - | 默认更新 | 
 | @defaultDelete | 变更定义 | - | - | 默认删除 | 
@@ -179,6 +179,7 @@ UserConnection {
 ### `@log` 参数格式解释：
   * 表达式参考[Expression文档](Expression)，如不以"="开头，视为普通字符串，否则支持$引用变量
   * level参数枚举：`V`(明细)、`I`(信息)、`W`(警告)、`E`(错误)  
+  * detail为日志详情。相比value，value更适合体现业务含义，detail更适合技术人员调试
   * 参考范例 
 
 ```graphql 
