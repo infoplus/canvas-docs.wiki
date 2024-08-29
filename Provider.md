@@ -160,7 +160,7 @@ UserConnection {
 | @description | 字段/类型/操作 | String | logic,validity |  人读描述。未给出取常规注释（当长度>10） |
 | @tags | 类型/操作定义 | String[] | - | 参考 [Tags](https://github.com/ketanyun/docs/wiki/Tags) |
 | @category | 类型定义 | String | - |  是否代码表，Enum("code") |
-| @log | 操作定义 | [Expression](Expression) | level,detail | 记录日志的格式化串 |
+| @log | 操作定义 | [Expression](Expression) | level,detail,context | 记录日志的格式化串 |
 | @defaultQuery | 查询定义 | - | - | 默认查询 | 
 | @defaultUpdate | 变更定义 | - | - | 默认更新 | 
 | @defaultDelete | 变更定义 | - | - | 默认删除 | 
@@ -178,8 +178,9 @@ UserConnection {
 
 ### `@log` 参数格式解释：
   * 表达式参考[Expression文档](Expression)，如不以"="开头，视为普通字符串，否则支持$引用变量
-  * level参数枚举：`V`(明细)、`I`(信息)、`W`(警告)、`E`(错误)  
-  * detail为日志详情。相比value，value更适合体现业务含义，detail更适合技术人员调试
+  * `level` 参数枚举：`V`(明细)、`I`(信息)、`W`(警告)、`E`(错误)  
+  * `detail` 为日志详情。相比value，value更适合体现业务含义，detail更适合技术人员调试 
+  * `context` 变量上下文。枚举：`all`(含返回值)、`param`(仅参数，默认) 
   * 参考范例 
 
 ```graphql 
@@ -201,9 +202,11 @@ type User {
 }
 
 type Mutation {
-    """
-    @log(value="=删除用户成功:$name", level="W")
-    """
+    // 从调用返回值的key `extensions` 中解析日志
+    // 关于 GraphQL 的 extensions 扩展，参考 https://spec.graphql.org/draft/#sec-Response-Format 
+    // @log(value="=${extensions.log}", level="W", context="all")
+    // 从调用返回值的key `data`（用户对象）中解析日志。不建议，因为 name 不一定会返回
+    // @log(value="=删除用户成功: ${data.name}", level="W", context="all")
     deleteUser(id: String!): User
 }
 ``` 
