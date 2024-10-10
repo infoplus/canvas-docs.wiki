@@ -234,7 +234,7 @@ listNews() : [ News ]
 ```
 ```graphql
 # 例4：createNews 授权最多只允许 10000 用户，需 maxUsers 功能点，网关会注入同名参数
-# @feature(value="maxUsers", type=integer")
+# @feature(value="maxUsers", type="integer")
 createNews(model: News, maxUsers: Int) : News 
 ```
 
