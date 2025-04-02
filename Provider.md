@@ -124,7 +124,20 @@ UserConnection {
 | UnixTimestamp | Int | Unix时间戳，精确到秒 |
 | Tenant | String | 租户标识，和 OIDC 的 [jwt.tenant（自定义扩展）](https://github.com/ketanyun/docs/wiki/Principal#32-%E5%AF%B9-id_token-%E7%9A%84%E5%BD%B1%E5%93%8D) 一致 |
 | Filter | Object/Map | 标量弱类型Filter定义 | 
-| Base64 | String | 二机制内容 |
+| Base64 | String | Base64编码的二进制内容 |
+| CreateDate | String | 创建时间，`yyyy-MM-dd HH:mm:ss`，无时区 |
+| CreateTimestamp | Int | 创建时间戳，精确到毫秒 |
+| CreateSource | String | 数据创建来源枚举[1] |
+| UpdateDate | String | 更新时间，`yyyy-MM-dd HH:mm:ss`，无时区 |
+| UpdateTimestamp | Int | 更新时间戳，精确到毫秒 |
+| UpdateSource | String | 数据更新来源枚举[1] |
+
+* [1] 数据来源枚举
+  * `input`或空（默认）：界面输入
+  * `import`：界面导入
+  * `pull`：数据同步
+  * `push`：接口调用
+  *  其他：由使用方自行解释 
 
 ## 可识别的复杂数据类型（Type）
 * Node接口 
