@@ -32,7 +32,7 @@ Filter: {
 * **Field** 之间、**Field** 与 **_ORs** 和 **_DNF** 之间，均为 **AND** 关系 
 * **_ORs** 与 **_DNF** 里各个 **Filter** 之间，是 **OR** 关系 
 * **_ORs** 与 **_DNF** 均大小写敏感。
-* ç 与 **_DNF** 作用相同，差别是 **_ORs** 用于网关鉴权，**_DNF** 仅作为客户端复杂传参的 [析取范式表达](https://en.wikipedia.org/wiki/Disjunctive_normal_form)
+* **_ORs** 与 **_DNF** 作用相同，差别是 **_ORs** 用于网关鉴权，**_DNF** 仅作为客户端复杂传参的 [析取范式表达](https://en.wikipedia.org/wiki/Disjunctive_normal_form)
 
 
 ## Fields：字段 
