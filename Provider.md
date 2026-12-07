@@ -229,6 +229,7 @@ type Mutation {
 ### `@privilege` 参数格式解释：
   * 无参数视为该操作为特权操作，无论查询任何字段
   * 如果指定字段列表，仅当查询这些参数时才会视为执行特权操作 
+  * 完整解释参考 [文档](https://github.com/ketanyun/docs/wiki/PrivilegeScope)
 
 ### `@feature` 注解举例：
 ```graphql
